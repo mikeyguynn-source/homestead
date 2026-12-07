@@ -32,7 +32,7 @@ This takes inspiration from the resource/unlock and visible assembly loop of *Me
 
 With Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. Optionally set `LIFEHQ_TEST_BROWSER` to an installed Chrome/Chromium executable. `LIFEHQ_PLAYWRIGHT` and `LIFEHQ_THREE_FILE` can point to already-installed test dependencies. No dependencies are needed to play the game.
 
-The suite uses an isolated browser context and checks the full 55-component progression, lesson gates and resumed reading, placement bounds, distance and material checks, repeated actions, real E/mouse holds and cancellation, rotated sites, entrance collision/interior access, failed-storage rollback, reload persistence, and old-backup import. Screenshots are written to ignored `.test-output/`.
+The four suites use isolated browser contexts and cover the 193-component curriculum. The original Volume I suite checks its 55-component progression, lesson gates and resumed reading, placement bounds, distance and material checks, repeated actions, real E/mouse holds and cancellation, rotated sites, entrance collision/interior access, failed-storage rollback, reload persistence, and old-backup import. Screenshots are written to ignored `.test-output/`.
 
 ## Earthship Volume II: systems and components
 
@@ -57,7 +57,7 @@ Volume II requires the commissioned Volume I dwelling. Lighting requires solar; 
 
 ### Operating the completed systems
 
-Open **Systems** in Homestead. The dashboard updates while this tab is open; reading and the chapter journal pause the new utility simulation. It tracks fresh water (60 units), nonpotable reuse water (30), energy (50), hot water (20), crop growth, indoor temperature and comfort. There is no offline production and the other app tabs pause this simulation.
+Open **Systems** in Homestead. The dashboard updates while this tab is open; reading and chapter overviews pause the new utility simulation. Systems also run on the Farm management and Practice boards. It tracks fresh water (60 units), nonpotable reuse water (30), energy (50), hot water (20), crop growth, indoor temperature and comfort. There is no offline production and the other app tabs pause this simulation.
 
 Solar generation depends on the existing day/night cycle. Lights, pumping and electric backup water heating draw energy. Rain fills the commissioned cistern; landscaping increases its collection rate. During a dry period, **Deliver 10 water** costs 1 earth and requires ten free storage units. Hot-water production transfers water from the fresh tank, so it does not create extra water. Bathroom discharge and actual household use feed the separate reuse tank; reclaimed water never enters fresh or hot-water storage. Greenhouse plants draw irrigation water first, then fresh water, and need energy plus daylight or powered lighting. A full crop yields 5 food when harvested. Water-treatment safety and biological crop dynamics are not simulated.
 
@@ -65,11 +65,11 @@ Toggle the fireplace to consume a 60-second fuel charge bought with 1 timber; st
 
 The new utility state is stored in `earthshipV1.systems` inside the existing `lifehq.v1` save. Volume I builds and all legacy data remain compatible. The old free-placement simulation remains separate, so its meters should not be confused with the new dwelling's Systems dashboard. Volume II equipment uses fixed project sites; architectural fixtures attach to the player's rotatable dwelling. These are intentionally small, game-scale systems, not a full physics, engineering or climate simulator.
 
-`npm test` runs both the Volume I regression suite and `tests/volume2.cjs`. Volume II checks cover all 91 assemblies, dependencies, reader persistence, stair ascent, skylight collision, finite power and water, distinct fresh/reuse budgets, hot-water transfer, live dashboard controls, and save/import compatibility.
+`npm test` includes the Volume I regression suite and `tests/volume2.cjs`. Volume II checks cover all 91 assemblies, dependencies, reader persistence, stair ascent, skylight collision, finite power and water, distinct fresh/reuse budgets, hot-water transfer, live dashboard controls, and save/import compatibility.
 
 ## The Self-Sufficient Backyard
 
-Open **Chapter journal → Backyard** for the ten selected chapters and the aquaponics supplement. These add 33 original reading sections, knowledge checks, commissioning inspections, and 33 staged components. There are now 30 curriculum modules and 124 construction components across Earthship I, Earthship II and Backyard. Survival and FM 31-50 chapters are not included in this update.
+Open **Chapter journal → Backyard** for the ten selected chapters and the aquaponics supplement. These add 33 original reading sections, knowledge checks, commissioning inspections, and 33 staged components. Earthship I, Earthship II and Backyard together contain 30 curriculum modules and 124 construction components; the Survival and military-history branches below extend this progression.
 
 The lessons are grounded in the supplied *The Self-Sufficient Backyard* by Ron and Johanna Melchiore, with PDF page locators. The aquaponics lesson uses the supplement included in that uploaded PDF. The book itself is not distributed with the game. Lessons explain the source concepts; the production rates, generic seeds/animals, material quantities and progression timers are game abstractions.
 
@@ -93,11 +93,65 @@ The planning project requires the Volume I dwelling. Water and power expansions 
 
 Garden/orchard/compost irrigation consumes reuse water before fresh water. Poultry drinking and fish make-up water consume fresh water only. Filling the fish tank transfers up to 20 units from fresh storage into its separate 30-unit tank. Starting cycling requires at least 20 tank water, stored power and a 1-earth culture charge. Stocking costs 2 earth and remains locked until cycling reaches 100%. Circulation consumes power, feed is finite, and missing supplies pause growth and can lower the simulated fish-health indicator. The accelerated cycling meter is not a real water-quality test. No fish death, breeding, seasons or complete disease model is simulated.
 
-Construction, stocking, planting, harvesting, preservation and composting recheck their prerequisites/resources. A mature batch can be harvested once and must regrow or be replenished. Animals do not appear as productive stock merely because their housing is built. Failed material/stock saves roll back spending. Simulation runs while Homestead or the live Systems/Farm management panel is open; it pauses on other app tabs, during reading, and while the app is closed.
+Construction, stocking, planting, harvesting, preservation and composting recheck their prerequisites/resources. A mature batch can be harvested once and must regrow or be replenished. Animals do not appear as productive stock merely because their housing is built. Failed material/stock saves roll back spending. Simulation runs while Homestead or the live Systems/Farm management/Practice panel is open; it pauses on other app tabs, during reading, and while the app is closed.
 
 State is stored under `earthshipV1.backyard` within the original `lifehq.v1` save. Importing an Earthship-only backup preserves its 91 components and initializes the new farm state empty. Existing tasks, habit records, guides, range equipment and legacy resource simulation remain unchanged.
 
-`npm test` now runs all three suites, including `tests/backyard.cjs`. The Backyard suite verifies all 124 assemblies, chapter gates, dark/dry growth pauses, fresh/reuse separation, seed eligibility, pantry conservation, finite compost and animal inputs, cycling before fish stocking, loss of pump power, duplicate-harvest rejection, failed-save recovery, real management controls, persistence and older-save imports.
+The Backyard suite, `tests/backyard.cjs`, verifies its 124 assemblies, chapter gates, dark/dry growth pauses, fresh/reuse separation, seed eligibility, pantry conservation, finite compost and animal inputs, cycling before fish stocking, loss of pump power, duplicate-harvest rejection, failed-save recovery, real management controls, persistence and older-save imports.
+
+## Survival and military-history training
+
+Open **Homestead → Chapter journal → Survival** or **Military history**. These branches add the 17 selected FM 21-76 chapters and six selected FM 31-50 chapters: 69 original reading sections/checks, 69 staged components, 23 scenario decisions and commissioning inspections. The complete curriculum now contains **53 modules and 193 construction components**. Each reader section identifies its source chapter and uploaded PDF page range. The supplied books are not distributed with the game.
+
+The progression is **read all three sections and pass their checks → satisfy prerequisites → assemble three components nearby → pass the scenario decision → inspect and commission**. Incorrect decisions show feedback and do not unlock the project or grant resources. Reading can resume at the saved section. The first survival kit requires the completed Volume I dwelling; the journal lists subsequent dependencies. Fixed outdoor training sites use the existing held-E/left-mouse assembly and simple collision system. Use **Visit project** to reach a clear working position.
+
+| Selected FM 21-76 chapter | Project and practice |
+| --- | --- |
+| 3. Survival Planning and Survival Kits | Kit station; eight-slot packing plan and finite sealed supplies |
+| 4. Basic Survival Medicine | First-aid readiness station and emergency-judgment scenario |
+| 5. Shelters | Enterable exposure shelter; inspection requires standing inside |
+| 6. Water Procurement | Separate raw practice-water container and abstract batch-processing budget |
+| 7. Firecraft | Contained virtual fire; finite fuel, toggle and visible flame |
+| 8. Food Procurement | Food planning station; converts existing food into tracked rations |
+| 9. Survival Use of Plants | Reference display and identification-uncertainty scenario |
+| 12. Field-Expedient Weapons, Tools, and Equipment | Nonweapon utility bench, cordage/repair concepts and paid repair exercise |
+| 13. Desert Survival | Walk-in shade shelter and heat/exposure planning |
+| 15. Cold Weather Survival | Enterable winter shelter and cold-exposure planning |
+| 17. Expedient Water Crossings | Obstacle-assessment model and risk decision; no crossing-procedure simulator |
+| 18. Field-Expedient Direction Finding | Three visible ground checkpoints, walked in order |
+| 19. Signaling Techniques | Practice beacon that spends stored energy |
+| 20. Survival Movement in Hostile Areas | Explicit civilian evacuation-planning adaptation |
+| 21. Camouflage | Visibility awareness and rescue-identification adaptation |
+| 22. Contact with People | Community assistance and communication board |
+| 23. Survival in Man-Made Hazards | Hazard-information station and official-information scenario |
+
+The military branch preserves the original FM 31-50 chapter names and historical context, including later change sheets in the uploaded PDF. Its playable projects deliberately study evidence, infrastructure and civilian service continuity:
+
+| Selected FM 31-50 chapter | Playable adaptation |
+| --- | --- |
+| 2. Fortifications | Nonfunctional historical model and access/condition assessment |
+| 3. Attack of a Fortified Area | Archive station distinguishing plans from documented outcomes |
+| 4. Defense of a Fortified Area | Resilience model and essential-service dependencies |
+| 5. General: Combat in Built-Up Areas | Urban infrastructure and civilian-service model |
+| 6. Attack of a Built-Up Area | Historical consequences and recovery-priority station |
+| 7. Defense of a Built-Up Area | Continuity board, reserves and accountability |
+
+Each military station includes a distinct eight-point service-allocation exercise with explicit water, medical, access and repair minimums. These are abstract planning scores, not additional construction currency. The branch provides no step-by-step assault, building-clearing, breaching, weapon-making or covert-evasion training. Medical, plant, water and hazard lessons distinguish historical claims from current professional qualifications; game completion does not establish real field competence.
+
+### Practice controls and resource accounting
+
+Open **Practice** in the Homestead status panel or **Practice board** in the journal. Pressing **E** near a commissioned training station opens its controls. The board shows water, rations, raw practice water, remaining fire fuel, route status, signal practices and recorded extra exercises.
+
+- Kit supplies cost 2 earth for 3 sealed water and 2 rations. Each supply compartment holds 12 units.
+- The water station transfers 3 fresh homestead water into its separate six-unit raw practice container. Processing spends 3 raw units and 1 earth for 2 treated game units. This is resource accounting, not a real purification recipe or quality test.
+- Packing 2 existing food produces 2 rations. Supply actions reject insufficient inputs and full storage.
+- A fire charge costs 1 timber for 60 seconds. Extinguishing preserves the remaining fuel.
+- Starting the marked route spends 1 water and 1 ration once. **Go near route start** positions the player nearby; walking through all three visible checkpoints in order completes it. Remote or airborne positions do not count. Stopping the route does not refund its supplies.
+- The practice signal spends 1 stored energy. A utility repair spends 1 timber and 1 hardware. Completed decisions and planning forms do not create materials.
+
+Training state lives in `earthshipV1.training` inside the original `lifehq.v1` save. Existing Earthship, Backyard, task, habit, tool and dashboard records remain compatible. Importing a pre-training backup preserves its 124 built components and initializes training empty; importing a legacy backup removes old training meshes and collision. Failed action saves roll back their spending and state. Fire and navigation advance while walking in Homestead; the Practice board keeps fuel and homestead production running while open and pauses route walking. Other chapter/reading views pause simulation. There is no offline progress or device synchronization.
+
+`npm test` runs all four browser suites. `tests/training.cjs` checks the new 23 lessons and all 193 reachable assemblies, scenarios and explanations, lesson/scenario completion gates, finite input budgets, physical shelter entry, real walking at the first route checkpoint, remote/airborne rejection, all six allocation exercises, failed-save retry, reloads and pre-training/legacy imports. Tests use isolated browser storage and do not change the player's save.
 
 | Control | Action |
 | --- | --- |

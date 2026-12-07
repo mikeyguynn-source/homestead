@@ -15,13 +15,13 @@ let browser;
  await page.waitForFunction(()=>typeof HQ_BACKYARD!=='undefined'&&typeof byState==='function'&&typeof bySim==='function');
  const manifest=await page.evaluate(()=>{
   show('home');
-  const ids=HQ_BACKYARD.map(l=>l.id),all=new Set(Object.keys(ES_JOBS)),visiting=new Set(),visited=new Set();
+  const ids=HQ_BACKYARD.map(l=>l.id),all=new Set(Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id)||HQ_BACKYARD.some(l=>l.id===id))),visiting=new Set(),visited=new Set();
   const visit=id=>{if(visiting.has(id))throw Error('Dependency cycle at '+id);if(visited.has(id))return;visiting.add(id);for(const dep of ES_JOBS[id].requires){if(!all.has(dep))throw Error('Missing prerequisite '+dep);visit(dep)}visiting.delete(id);visited.add(id)};
   for(const id of all)visit(id);
   if(ids.length!==new Set(ids).size)throw Error('Duplicate Backyard chapter IDs');
   for(const l of HQ_BACKYARD){if(!ES_JOBS[l.id]||l.sections.length!==3)throw Error('Missing project or reading '+l.id);for(const s of l.sections)if(!s.text||!s.question||s.answers.length!==3||!s.answers[s.correct])throw Error('Invalid learning section '+l.id)}
   S.tasks.push({id:'by-legacy',t:'Keep existing habits and tasks',col:'Inbox',done:false});S.lessons.wall=1;S.walls.push({x:0,z:0,r:0});S.res={...S.res,tires:10000,earth:10000,food:100};save();
-  return {context:!!G.R.getContext(),chapters:ids.length,parts:ES_PARTS.length,newParts:ES_PARTS.filter(p=>ids.includes(p.job)).length,lessons:ES_LESSONS.length};
+  return {context:!!G.R.getContext(),chapters:ids.length,parts:ES_PARTS.filter(p=>HQ_V1_IDS.includes(p.job)||HQ_VOLUME2.some(l=>l.id===p.job)||HQ_BACKYARD.some(l=>l.id===p.job)).length,newParts:ES_PARTS.filter(p=>ids.includes(p.job)).length,lessons:ES_LESSONS.filter(l=>HQ_V1_IDS.includes(l.id)||HQ_VOLUME2.some(v=>v.id===l.id)||HQ_BACKYARD.some(v=>v.id===l.id)).length};
  });
  assert(manifest.context);assert.equal(manifest.chapters,11);assert.equal(manifest.newParts,33);assert.equal(manifest.parts,124);assert.equal(manifest.lessons,30);
  console.log('PASS: 11 Backyard selections including aquaponics, 33 components and acyclic prerequisites');
@@ -38,21 +38,21 @@ let browser;
  console.log('PASS: wrong-answer gate, saved partial reading and chapter-specific unlock');
  const assembled=await page.evaluate(()=>{
   const check=(ok,m)=>{if(!ok)throw Error(m)},s=esState();s.site={x:-18,z:0,r:0};s.built={};s.verified={};
-  for(const id of Object.keys(ES_JOBS))s.lessons[id]={step:0,done:true};for(const k of Object.keys(ES_SHOP))s.inventory[k]=10000;
+  for(const id of Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id)||HQ_BACKYARD.some(l=>l.id===id)))s.lessons[id]={step:0,done:true};for(const k of Object.keys(ES_SHOP))s.inventory[k]=10000;
   esRenderWorld();const first=ES_PARTS.find(p=>p.job===HQ_BACKYARD[0].id);G.player.body.position.copy(esWorld(first.pos));check(!!esCanWork(first),'Backyard requires earlier construction');
   const stand=part=>{const q=esWorld(part.pos);for(const radius of [1.2,1.8,2.4,3.1])for(let i=0;i<16;i++){const a=i*Math.PI/8,x=q.x+Math.cos(a)*radius,z=q.z+Math.sin(a)*radius;if(Math.abs(x)>43||Math.abs(z)>43)continue;G.player.body.position.set(x,0,z);if(overlaps(bodyBounds(x,0,z),G.solids))continue;if(!esCanWork(part))return true}return false};
   const richRes=JSON.parse(JSON.stringify(S.res)),richInv=JSON.parse(JSON.stringify(s.inventory));let completed=0,missing=false,remote=false,duplicate=false;
-  for(let pass=0;pass<ES_PARTS.length*2;pass++){
+  for(let pass=0;pass<ES_PARTS.filter(p=>HQ_V1_IDS.includes(p.job)||HQ_VOLUME2.some(l=>l.id===p.job)||HQ_BACKYARD.some(l=>l.id===p.job)).length*2;pass++){
    let changed=false;
-   for(const id of Object.keys(ES_JOBS)){if(esComplete(id))continue;if(esInspect(id)){const d=document.querySelector('#es-journal'),form=d.querySelector('form');if(form){const input=form.querySelector('input[value="0"]');if(input)input.checked=true;form.requestSubmit()}if(d.open)d.close();if(esComplete(id))changed=true}}
-   for(const part of ES_PARTS){if(s.built[part.id]||!stand(part))continue;if(HQ_BACKYARD.some(l=>l.id===part.job)){
+   for(const id of Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id)||HQ_BACKYARD.some(l=>l.id===id))){if(esComplete(id))continue;if(esInspect(id)){const d=document.querySelector('#es-journal'),form=d.querySelector('form');if(form){const input=form.querySelector('input[value="0"]');if(input)input.checked=true;form.requestSubmit()}if(d.open)d.close();if(esComplete(id))changed=true}}
+   for(const part of ES_PARTS.filter(p=>HQ_V1_IDS.includes(p.job)||HQ_VOLUME2.some(l=>l.id===p.job)||HQ_BACKYARD.some(l=>l.id===p.job))){if(s.built[part.id]||!stand(part))continue;if(HQ_BACKYARD.some(l=>l.id===part.job)){
      if(!remote){const p=G.player.body.position.clone();G.player.body.position.set(43,0,-43);check(!esBuildPart(part),'distant work rejected');G.player.body.position.copy(p);remote=true}
      if(!missing&&Object.keys(part.cost).length){const before=JSON.stringify(s.built);S.res.tires=0;S.res.earth=0;for(const k of Object.keys(s.inventory))s.inventory[k]=0;check(!esBuildPart(part),'unfunded work rejected');check(JSON.stringify(s.built)===before,'unfunded work preserves scene');S.res=JSON.parse(JSON.stringify(richRes));s.inventory=JSON.parse(JSON.stringify(richInv));missing=true}
     }
     if(esBuildPart(part)){completed++;changed=true;if(!duplicate&&HQ_BACKYARD.some(l=>l.id===part.job)){const before=JSON.stringify({res:S.res,inv:s.inventory});check(!esBuildPart(part),'duplicate assembly rejected');check(JSON.stringify({res:S.res,inv:s.inventory})===before,'duplicate spends nothing');duplicate=true}}
    }if(!changed)break;
   }
-  const stalled=ES_PARTS.filter(p=>!s.built[p.id]).map(p=>({id:p.id,reason:esCanWork(p)}));check(stalled.length===0,'Inaccessible or stalled components: '+JSON.stringify(stalled));check(Object.keys(ES_JOBS).every(esComplete),'All projects must commission');save();return {completed,missing,remote,duplicate};
+  const stalled=ES_PARTS.filter(p=>HQ_V1_IDS.includes(p.job)||HQ_VOLUME2.some(l=>l.id===p.job)||HQ_BACKYARD.some(l=>l.id===p.job)).filter(p=>!s.built[p.id]).map(p=>({id:p.id,reason:esCanWork(p)}));check(stalled.length===0,'Inaccessible or stalled components: '+JSON.stringify(stalled));check(Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id)||HQ_BACKYARD.some(l=>l.id===id)).every(esComplete),'All projects must commission');save();return {completed,missing,remote,duplicate};
  });
  assert.equal(assembled.completed,124);assert(assembled.missing&&assembled.remote&&assembled.duplicate);
  console.log('PASS: 124-component full progression, physical access, inspections and spend protection');
@@ -79,7 +79,7 @@ let browser;
  console.log('PASS: production inputs, seed loop, pantry conservation, compost, animal care, cycling, finite harvests and save rollback');
  await page.evaluate(()=>{esOpen('backyard');byState().gardenPlanted=false;byRefresh()});await page.locator('[data-by-action="by_garden:plant"]').click();assert(await page.evaluate(()=>byState().gardenPlanted),'real management button plants garden');await page.evaluate(()=>document.querySelector('#es-journal').close());
  await page.reload();
- const persisted=await page.evaluate(()=>{show('home');return {built:Object.keys(esState().built).length,complete:Object.keys(ES_JOBS).every(esComplete),backyard:JSON.parse(JSON.stringify(byState())),task:S.tasks.some(t=>t.id==='by-legacy'),legacy:S.lessons.wall===1&&S.walls.length>0}});
+ const persisted=await page.evaluate(()=>{show('home');return {built:Object.keys(esState().built).length,complete:Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id)||HQ_BACKYARD.some(l=>l.id===id)).every(esComplete),backyard:JSON.parse(JSON.stringify(byState())),task:S.tasks.some(t=>t.id==='by-legacy'),legacy:S.lessons.wall===1&&S.walls.length>0}});
  assert.equal(persisted.built,124);assert(persisted.complete&&persisted.task&&persisted.legacy);
  console.log('PASS: all projects and existing legacy data persist across reload');
  await page.evaluate(()=>{esOpen('backyard');document.querySelector('#es-journal').scrollTop=0});await page.screenshot({path:path.join(output,'backyard-dashboard-check.png')});
