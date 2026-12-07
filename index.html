@@ -55,11 +55,26 @@ small,.mut{color:var(--mut)}
 
 /* Daily reflection */
 .ref-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.ref-field label{display:block;font-weight:650;margin-bottom:6px}.ref-field input,.ref-field textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #a5a5a5;border-radius:8px;background:var(--bg);color:inherit}.ref-field textarea{min-height:80px}.ref-chart{width:100%;height:auto;max-height:430px;display:block}.ref-legend{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}.ref-legend span{display:inline-flex;align-items:center;gap:6px}.ref-dot{width:10px;height:10px;border-radius:50%;display:inline-block}.ref-tooltip{padding:12px;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;line-height:1.5;min-height:55px}.ref-chart circle{cursor:pointer}.ref-chart circle:focus{stroke:#222;stroke-width:3}.ref-note{font-size:13px;opacity:.8}
+
+/* Construction journal and in-world objectives. */
+#es-journal{width:min(1000px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1px solid #9d8d72;border-radius:16px;padding:26px;color:var(--ink);background:var(--card)}
+#es-journal::backdrop{background:#101a19bd;backdrop-filter:blur(4px)}
+.es-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.es-head h2{font-size:28px;margin:7px 0}.es-head p{color:var(--mut);margin-top:0}.es-eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--acc)}
+.es-tabs,.es-actions,.es-stock{display:flex;gap:8px;flex-wrap:wrap}.es-tabs{margin:14px 0 20px}.es-stock{padding:15px;background:var(--bg);border-radius:9px}.es-stock span{padding:4px 10px;border-right:1px solid var(--line)}
+.es-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.es-cards article{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.es-cards article.es-done{border-color:var(--ok)}.es-cards h3{margin:7px 0;font-size:19px}.es-cards p{margin:8px 0 14px}.es-cards progress{margin-bottom:14px}
+#es-journal progress,#es-status progress,#es-work progress{display:block;width:100%;height:7px;accent-color:var(--ok);border:0;border-radius:8px}
+#es-journal .btn:disabled{opacity:.45;cursor:not-allowed}#es-journal .btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.es-reading{max-width:730px;margin:20px auto}.es-reading p{font-size:17px;line-height:1.75}.es-reading h3{font-size:22px}#es-journal fieldset{border:1px solid var(--line);border-radius:10px;padding:18px}#es-journal legend{font-weight:650;padding:0 6px}#es-journal label{display:block;padding:10px 6px;font-size:16px;cursor:pointer}#es-journal label:hover{background:var(--bg)}#es-journal input{margin-right:7px}.es-feedback{color:var(--acc);min-height:24px}.es-intro{font-size:16px;line-height:1.6}
+#es-status{position:absolute;right:14px;top:70px;width:295px;display:grid;gap:10px;padding:18px;background:#202d29ed;color:#f7efdc;border:1px solid #a7956b;border-radius:12px;box-shadow:0 8px 25px #0003}
+#es-status .es-eyebrow{color:#e5bd78}#es-status strong{font-size:22px}#es-status>span:not(.es-eyebrow){font-size:14px;line-height:1.5}#es-status .btn{background:#34413a;border-color:#6a7561;color:#fff2d4;font-size:14px;padding:7px 9px}
+#es-work{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#172721ed;color:#fff5df;min-width:300px;max-width:calc(100% - 30px);padding:14px 20px;border:1px solid #9caa7d;border-radius:10px;display:grid;gap:6px;text-align:center;pointer-events:none}#es-work[hidden]{display:none}#es-work span{font-size:14px}#es-work b{font-size:17px}#es-work progress{margin-top:6px}kbd{font:inherit;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media(max-width:760px){.es-cards{grid-template-columns:1fr}#es-journal{padding:18px}.es-head h2{font-size:23px}#es-status{top:68px;right:8px;width:230px;padding:12px}#es-status>span:not(.es-eyebrow){display:none}#es-status strong{font-size:17px}#es-work{bottom:105px}#es-journal .btn{white-space:normal}}
+
 </style></head><body>
 <nav><b>Life HQ</b><button data-s="morning" class="on">Morning HQ</button><button data-s="dash">Dashboard</button><button data-s="habits">Habits</button><button data-s="home">Homestead</button><button data-s="gear">Equipment</button><button data-s="reflect">Daily Reflection</button><button data-s="prog">Progress</button></nav>
 <main>
 <section id="gear" class="hide"></section><section id="reflect" class="hide"></section><section id="morning"></section><section id="dash" class="hide"></section><section id="habits" class="hide"></section>
-<section id="home" class="hide"><div id="hs"><canvas id="cv" tabindex="0" aria-label="Third-person homestead"></canvas><div class="hud" id="hud"></div><div class="game-help"><strong id="hint"></strong><span>WASD Walk · Drag Orbit · Scroll Zoom · Space Jump · E Interact · B Build · R Rotate · Left click Place</span></div></div></section>
+<section id="home" class="hide"><div id="hs"><canvas id="cv" tabindex="0" aria-label="Third-person homestead"></canvas><div class="hud" id="hud"></div><div class="game-help"><strong id="hint"></strong><span>WASD Walk · Drag Orbit · Scroll Zoom · Space Jump · E Interact · B Build · R Rotate · Left click Place · Hold E Assemble</span></div></div></section>
 <section id="prog" class="hide"></section>
 </main><dialog id="build-guide" aria-labelledby="guide-title"></dialog><div id="toast"></div><div id="timer" class="hide"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -226,6 +241,7 @@ function toolMenu(){
   }).join('')+`<div> .22 LR ammo ${stats.rounds} · Hits ${stats.hits}/${stats.shots}</div>`;
 }
 function selectTool(id){
+  if(G?.es)esCancel();
   if(!guidePassed(id)){openGuide(id);return}
   if(id==='rounds'){
     S.range={...rangeStats(),rounds:10};
@@ -409,7 +425,7 @@ function guidePassed(part) {
 function openGuide(part){
  const dialog=$('#build-guide'),idx=levelIndex(part);if(!constructionAllowed(part)){toast('Complete earlier construction stages first');return;}
  if(idx>0&&!levelUnlocked(idx)){toast('Complete '+CAMPAIGN[idx-1].name+' first');return}
- const review=guidePassed(part);setBuild(false);G.keys.clear();
+ const review=guidePassed(part);if(G?.es)esCancel();setBuild(false);G.keys.clear();
  dialog.innerHTML='<div class="guide-top"><div><small>'+esc(CAMPAIGN[idx]?.name||'Field guide')+' · Scroll to the end to unlock</small><h2 id="guide-title">'+esc(PART_LABEL[part])+'</h2></div><button class="btn" type="button" data-close>Close</button></div><article style="line-height:1.7;max-width:75ch">'+articleText(part)+'</article><div style="padding:20px 0"><button class="btn pri" id="mark-read" disabled>'+ (review?'Mark as read again':'Mark as Read · Unlock')+'</button><p class="mut">Read to the end to enable this button. No quiz.</p></div>';
  dialog.querySelector('[data-close]').onclick=()=>dialog.close();
  const mark=dialog.querySelector('#mark-read');
@@ -422,6 +438,7 @@ function openGuide(part){
 
 function canBuild(t){return S.res.tires>=COST[t].tires&&S.res.earth>=COST[t].earth}
 function setBuild(t){
+  if(t&&G?.es){esCancel();$('#es-work').hidden=true;esUpdatePanel()}
   if(t&&!constructionAllowed(t)){toast('Complete earlier construction stages first');return;}
   if(t&&levelIndex(t)>0&&!levelUnlocked(levelIndex(t))){toast('Complete the previous level first');return}
   if(t){toolsOpen=false;equipped=null;firstMark=null}
@@ -654,6 +671,7 @@ function initGL(){
   makeEarthship();
   G.solids.push(G.door.box);
   makeToolStations();
+  G.gr=gr;esInit();
   restoreParts();
   const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
   let down=null,hover=null,last=0;
@@ -700,6 +718,7 @@ function initGL(){
     const click=down?.id===e.pointerId&&!down.drag&&e.button===0;
     down=null;
     if(!click||(!build&&!equipped)||$('#build-guide').open)return;
+    if($('#es-journal')?.open||esPlacement||esHold)return;
     if(equipped){
       const r=cv.getBoundingClientRect();
       pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
@@ -727,7 +746,7 @@ function initGL(){
   },{passive:false});
   const movement=['KeyW','KeyA','KeyS','KeyD'];
   addEventListener('keydown',e=>{
-    if(box.closest('.hide')||$('#build-guide').open||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(box.closest('.hide')||$('#build-guide').open||$('#es-journal')?.open||e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.target.closest?.('input, textarea, select, [contenteditable]'))return;
     if(e.code==='Space'&&e.target.closest?.('button'))return;
     if(![...movement,'Space','KeyB','KeyE','KeyR','Escape'].includes(e.code))return;
@@ -750,9 +769,11 @@ function initGL(){
     const dt=Math.min((now-(last||now))/1000,.05);
     last=now;
     if(box.closest('.hide'))return;
+    if($('#es-journal')?.open){G.keys.clear();}
     movePlayer(dt);
     followPlayer();
     preview();
+    esTick(dt);
     frame();
   });
 }
@@ -840,6 +861,7 @@ function restoreParts(){
   G.solids=G.solids.filter(box=>!G.partSolids.has(box));
   G.partSolids.clear();
   S.walls.forEach(addWall);
+  if(G.es){esCancel();esRenderWorld();esUpdatePanel()}
   G.player.body.position.set(14,0,6.6);
   G.player.body.rotation.y=Math.PI;
   G.player.vy=0;
@@ -979,10 +1001,365 @@ function reflect(){
 }
 
 /* ---------- nav ---------- */
-function show(s){['morning','dash','habits','home','gear','reflect','prog'].forEach(x=>$('#'+x).classList.toggle('hide',x!==s));
+function show(s){
+  if(s!=='home'&&G?.es){esCancel();$('#es-journal')?.close()}['morning','dash','habits','home','gear','reflect','prog'].forEach(x=>$('#'+x).classList.toggle('hide',x!==s));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
   if(s==='reflect'){reflect();syncRefSheet()}if(s==='gear')gearPage();if(s==='morning')morning();if(s==='dash')dash();if(s==='habits')habits();if(s==='prog')prog();
   if(s==='home'){if(!G)initGL();else{fit();hud()}$('#cv').focus({preventScroll:true})}else G?.keys.clear()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.s));
+/* Original learning summaries grounded in the user's Earthship Volume 1 PDF.
+   PDF page ranges refer to the supplied 236-page file, not printed folios.
+   Gameplay quantities and completion checks are abstractions, not engineering approval. */
+const ES_LESSONS = [
+  {
+    id: 'design', chapter: 3, title: 'Design',
+    source: 'Earthship Volume 1 · Chapter 3', sourcePages: 'PDF pages 53–68',
+    sections: [
+      {
+        title: 'A room is a module, not a miniature house',
+        text: 'Reynolds starts with a U-shaped room: thermal mass surrounds three sides, while a glazed greenhouse occupies the solar-facing side. The mass room provides the principal human living space; the greenhouse also serves plants, circulation and solar collection. In the book’s northern-hemisphere heating examples, the glazed face looks toward the southern winter sun. The lesson is to design the relationship among sun, mass and occupied space before choosing a decorative outline. In HQ, a footprint represents that relationship at game scale. Rotating the footprint changes its entrance and solar face. A correct game placement is a planning exercise, not proof that a real site has suitable climate, drainage or soil.',
+        question: 'What makes the greenhouse part of the basic design rather than an optional decoration?',
+        answers: ['It collects sunlight and connects circulation, plant space and the mass rooms.', 'Its appearance alone determines the whole floor plan.', 'It replaces every load-bearing wall.'], correct: 0
+      },
+      {
+        title: 'Repeat rooms while protecting solar access',
+        text: 'The chapter expands a dwelling by combining modules rather than enlarging one room indefinitely. A straight row can share mass walls and use the greenhouse corridor to reach each room. Staggered and stepped arrangements respond to sun angles and sloping sites. A room directly behind another on a flat site can lose the direct light and heat that the concept depends on. The book therefore treats the geometry of adjoining rooms as a performance decision. For the first HQ project, begin with one simple U and leave its glazed front and entry clear. More complex layouts become an earned expansion, rather than an opportunity to hide unresolved access problems inside a larger building.',
+        question: 'Which layout best preserves the book’s simple circulation principle?',
+        answers: ['Put an unlit room behind every other room.', 'Connect side-by-side U rooms through the greenhouse corridor.', 'Remove the glazed corridor after placing rooms.'], correct: 1
+      },
+      {
+        title: 'Check a plan before spending materials',
+        text: 'Reynolds favors repeated, relatively simple modules because the same construction details can be reused. The chapter also acknowledges that stacked rooms and more elaborate arrangements increase structural and performance complexity. A usable plan must account for the roof span, the greenhouse, doorways and the route people take through the home. HQ asks you to place a ghost footprint and inspect its orientation and clearance before committing resources. Keep a route to the work area as well as a future route into the room. The game’s simplified plot and snapping rules are coordination aids; the book’s prototype dimensions do not establish safe spans or universal comfort in an actual building.',
+        question: 'What should happen before committing a building footprint?',
+        answers: ['Spend everything first, then find the entrance.', 'Assume any roof span works if the room fits.', 'Check orientation, clear access and the planned construction sequence.'], correct: 2
+      }
+    ]
+  },
+  {
+    id: 'structure', chapter: 4, title: 'Structure',
+    source: 'Earthship Volume 1 · Chapter 4', sourcePages: 'PDF pages 69–78',
+    sections: [
+      {
+        title: 'Follow the load to the ground',
+        text: 'A building’s structure transfers weight to the ground. The chapter distinguishes the permanent weight of the building, or dead load, from variable loads such as occupants and snow. A roof is therefore more than a visual lid: its weight and other loads must reach adequate supports. Reynolds contrasts concentrated column loads with loads spread along bearing walls. HQ makes that distinction visible through a structural stage: supports must be present before roof components can be completed. An unsupported preview cannot become a completed roof. This dependency teaches load-path thinking without pretending that a few boxes simulate real member strength, connections, wind forces or soil-bearing behavior.',
+        question: 'Why must supporting structure precede the roof?',
+        answers: ['The roof needs a continuous path for its loads to reach the ground.', 'Roofs only carry their color and texture.', 'A roof becomes self-supporting when purchased.'], correct: 0
+      },
+      {
+        title: 'The U works as a connected structure',
+        text: 'The book uses the same massive U walls for thermal storage and structural support. Their shape, upper connections and roof assembly belong to a whole system rather than a collection of independent decorative walls. The author explains why spreading loads over broad wall areas differs from gathering them into isolated points. That conceptual explanation should not be mistaken for a guarantee that any tire wall is its own adequate foundation. In HQ, finish the required wall and support stages before enclosing the room. The structural check confirms game prerequisites and continuity, while actual construction still requires a design appropriate to the site and its loading conditions.',
+        question: 'How should the U walls and roof be understood?',
+        answers: ['As unrelated props that can be completed in any order.', 'As connected parts of a load-bearing system.', 'As a substitute for understanding the site.'], correct: 1
+      },
+      {
+        title: 'Complexity carries a structural cost',
+        text: 'The chapter aims to make a simple prototype understandable to an owner-builder. It does not remove the consequences of changing spans, adding stories, cutting openings or changing loads. A large opening can interrupt a bearing wall; a new level can add weight to everything below it. Those changes require planned support rather than an aesthetic guess. HQ begins with a restrained, single-level room and unlocks expansion only after its basic assembly is complete. Treat the game’s structural completion marker as evidence that you performed the taught sequence, not as a certificate that the corresponding real-world design is safe to build.',
+        question: 'What is the right response to a major new opening or longer span?',
+        answers: ['Assume the original detail still applies without change.', 'Remove supports until the opening looks right.', 'Reconsider the load path and obtain appropriate design advice.'], correct: 2
+      }
+    ]
+  },
+  {
+    id: 'materials', chapter: 5, title: 'Materials',
+    source: 'Earthship Volume 1 · Chapter 5', sourcePages: 'PDF pages 79–86',
+    sections: [
+      {
+        title: 'Choose a material for the job it performs',
+        text: 'The chapter evaluates building materials through availability, manufacturing and transport energy, mass, durability and suitability for owner construction. Reynolds presents discarded tires filled with compacted earth as substantial building units, and aluminum cans as units for certain infill work. The central lesson is functional selection: a resource is useful because of the assembly it can serve, not simply because it is recycled. HQ therefore distinguishes earth, tires and other supplies rather than treating every object as interchangeable currency. Completing a materials lesson unlocks access to materials; it does not automatically transform a stockpile into a completed wall.',
+        question: 'What is the best basis for choosing a construction material?',
+        answers: ['Whether its properties suit its intended function and assembly.', 'Whether every other material can be replaced by it.', 'Whether its icon is the cheapest.'], correct: 0
+      },
+      {
+        title: 'Thermal mass is a property, not a promise',
+        text: 'Dense earth-filled wall units are central to the author’s thermal-storage concept. The book argues for materials that can be handled in repeated units while becoming a substantial mass wall. That differs from insulation, which resists heat flow; neither a material’s weight nor its recycled origin alone establishes a comfortable building. The complete envelope, solar conditions and operation matter. In HQ, tires and earth are separately acquired because the empty casing and the compacted filling play different roles in the modeled unit. The quantities are deliberately small game units, and the game does not calculate a real building’s annual heating or cooling demand.',
+        question: 'Why are both tires and earth required for a modeled tire-wall unit?',
+        answers: ['The earth is only decorative paint.', 'The casing and compacted filling contribute different functions.', 'An empty tire has the same modeled function as a filled one.'], correct: 1
+      },
+      {
+        title: 'Stock, inspect, then commit',
+        text: 'A local or reused material can reduce some purchasing and transport burdens, yet still require sorting, handling, labor and suitable companion materials. Chapter 5 does not describe a building made entirely without conventional supplies: timber, concrete and other products appear where the assemblies call for them. For HQ, inspect the next component’s material requirement before committing it. Missing resources should leave that component unfinished and preserve the resources you already own. Resource purchases are part of the progression; repeated attempts must not produce a free finished component or consume materials for a failed action. Real material acceptance requires more than the simulator’s inventory check.',
+        question: 'What should a failed construction attempt do when materials are missing?',
+        answers: ['Consume the available materials and finish anyway.', 'Grant the component without recording a cost.', 'Leave the component unfinished and preserve the inventory.'], correct: 2
+      }
+    ]
+  },
+  {
+    id: 'module', chapter: 6, title: 'The U Module',
+    source: 'Earthship Volume 1 · Chapter 6', sourcePages: 'PDF pages 87–134',
+    sections: [
+      {
+        title: 'A wall grows through courses',
+        text: 'Chapter 6 turns the U from a concept into a repeated building process. It explains preparing the receiving ground, placing tire units and compacting their earth filling in position. The filled units are heavy; the author does not describe finishing them elsewhere and casually carrying them into place. Successive courses are arranged with staggered joints, with level checks as the work rises. HQ compresses that labor into visible stages, but retains the dependency: the lower course must be complete before the course above it can be built. A ghost is only a proposed location; the finished object appears when the required work and resources are committed.',
+        question: 'Which sequence preserves the wall’s construction logic?',
+        answers: ['Prepare the base, complete lower courses, then continue upward.', 'Build the highest course first and place the base later.', 'Place an entire finished wall without lower supports.'], correct: 0
+      },
+      {
+        title: 'Level, stagger and connect',
+        text: 'The chapter uses layout checks and staggered courses to keep the assembly coherent. It also explains how tire-size variation affects the layout and where blocking may be needed. At the top of the wall, anchorage and plates connect the mass wall to the roof structure. These are not cosmetic details: a visibly complete pile of tires is not yet a complete wall-to-roof assembly. In HQ, a wall-course stage and a support stage remain distinct so that the roof cannot appear merely because some tires were placed. The game’s repeated mesh geometry represents the idea of courses, not the exact coursing or engineering dimensions of the book’s drawings.',
+        question: 'Why is a completed tire stack not automatically ready for any roof?',
+        answers: ['Roof connections are only for appearance.', 'Level bearing and the specified wall-to-roof connections still matter.', 'Adding more tires removes the need for roof support.'], correct: 1
+      },
+      {
+        title: 'Enclose only after the supporting work',
+        text: 'After wall work, the chapter progresses through upper connections, roof members, decking and roof details. It discusses backfilling in relation to wall construction and warns that improperly pushing fill against a wall can move it out of alignment. Its roof work also needs drainage and weather protection; enclosure is not just a panel stretched over a room. HQ requires the preceding components before roof completion and preserves the opening for later greenhouse work. You can pause between stages and resume after saving. In real work, excavations, lifting, backfill pressure, waterproofing and member sizing require site-specific planning beyond the game’s simplified staged actions.',
+        question: 'What should the game require before completing the roof stage?',
+        answers: ['Only a selected roof color.', 'A preview overlapping any wall.', 'The required completed wall courses and supporting connections.'], correct: 2
+      }
+    ]
+  },
+  {
+    id: 'greenhouse', chapter: 7, title: 'The Greenhouse',
+    source: 'Earthship Volume 1 · Chapter 7', sourcePages: 'PDF pages 135–166',
+    sections: [
+      {
+        title: 'Build the supporting front before the glass',
+        text: 'The greenhouse chapter describes a carpentry assembly supported by its own tire foundation and connected to the U module. The receiving work, lower plate and upper plate establish the geometry that the glazing framework depends on. The chapter repeatedly emphasizes level and parallel reference surfaces. In HQ, the greenhouse frame is therefore its own visible stage before glazing. You should still be able to see through the empty frame and understand what is missing. Glass is not treated as a foundation, and purchasing glazing does not compensate for an unfinished supporting assembly. The prototype foundation heights and angles are not universal settings for every real site.',
+        question: 'What must be ready before installing the modeled glazing?',
+        answers: ['Its supporting foundation and frame.', 'Only a supply of glass.', 'An unrelated finished wall anywhere on the map.'], correct: 0
+      },
+      {
+        title: 'Glazing layout balances structure and operation',
+        text: 'Reynolds relates frame spacing to available glass sizes, explaining why planned stock sizes can avoid expensive custom pieces. The front includes both fixed glazing and operable openings. Its angle is related to the local winter sun rather than selected solely for appearance. The book recommends competent carpentry help for this work and notes that beams must suit their spans and loads. In HQ, installing successive panes makes enclosure visibly advance. Preserve a doorway and an operable opening in the design. The simulator does not certify glazing strength, safety-glass selection, condensation behavior or fastening details for an actual greenhouse.',
+        question: 'Why plan the glazing arrangement before constructing the full frame?',
+        answers: ['Every glass size fits every opening.', 'Frame layout must suit the intended panes, openings and support.', 'Windows have no relationship to the frame.'], correct: 1
+      },
+      {
+        title: 'Keep circulation and ventilation usable',
+        text: 'The greenhouse is simultaneously a place for plants, a circulation route and part of the building’s solar strategy. An attractive finished front that blocks the corridor or traps people behind a solid pane fails those functions. HQ keeps the entry accessible and makes openings interactable once their assembly is complete. Walk into the room to verify that the greenhouse did not become an invisible collision barrier. That player test establishes usable game circulation, not adequate real-world ventilation or thermal performance. Real buildings need a complete approach to moisture, weather protection, overheating, fresh air and safe access, even when the basic greenhouse geometry follows a book illustration.',
+        question: 'What is a useful completion check for the game greenhouse?',
+        answers: ['Its glass hides every doorway.', 'Its plants cover the entire corridor.', 'The player can use the entrance and the intended circulation route.'], correct: 2
+      }
+    ]
+  },
+  {
+    id: 'connections', chapter: 8, title: 'Assimilation of Modules and Details',
+    source: 'Earthship Volume 1 · Chapter 8', sourcePages: 'PDF pages 167–178',
+    sections: [
+      {
+        title: 'Expansion begins below the visible joint',
+        text: 'Joining modules changes the excavation and the shared-wall condition. A wall with occupied space on both sides must extend to the appropriate level on both sides; it cannot simply retain the assumptions of an exterior wall against earth. Reynolds describes carrying the work forward in manageable steps, with excavated material accessible for tire filling. HQ treats expansion as a planned connection rather than placing a complete neighboring house through the first one. The first room stays usable while the connecting stage progresses. Actual shared-wall excavation and stability must be resolved in the real design, not inferred from two footprints snapping together.',
+        question: 'Why is adding a neighboring module more than duplicating its appearance?',
+        answers: ['Shared walls and excavation conditions change when both sides become occupied space.', 'Two overlapping roofs automatically create a sound joint.', 'The new room no longer needs its own plan.'], correct: 0
+      },
+      {
+        title: 'Preserve continuity at the junction',
+        text: 'The chapter illustrates how alternating tire courses can knit three walls together at a Y connection. It also addresses openings through walls, which can interrupt structural continuity unless deliberately supported. The author generally prefers circulation through the greenhouse rather than casually cutting the mass walls between rooms. In HQ, the connection lesson unlocks a defined joining detail and circulation improvement, not unrestricted deletion of finished structural pieces. Complete the relevant support and join stage before using the expanded route. These rules model the need to think about continuity; they do not reproduce the engineering or workmanship needed for an actual wall junction.',
+        question: 'What should be preserved when joining modules or creating an opening?',
+        answers: ['Only a continuous paint color.', 'The designed structural continuity and supported circulation route.', 'A gap of any size as long as the player fits.'], correct: 1
+      },
+      {
+        title: 'Test the connection as a whole',
+        text: 'A module connection has structural, enclosure and circulation consequences at the same time. The chapter combines joining arrangements with other details because a dwelling must work across its interfaces, not only within each room. HQ asks you to finish the connection stage and verify the connected passage before considering the project complete. Look for stranded components, blocked entrances and clashes between a new assembly and existing work. You can save between steps; reload should restore the same level of completion and the same spent resources. A green game completion state confirms this internal consistency, while a real project requires inspection of the actual junction and its weather-exposed details.',
+        question: 'Which result demonstrates a successful connection in HQ?',
+        answers: ['The new component exists even though it blocks the old entrance.', 'The interface is hidden so its condition cannot be checked.', 'The required joint is complete and the connected route remains usable.'], correct: 2
+      }
+    ]
+  },
+  {
+    id: 'finishes', chapter: 9, title: 'Finishes',
+    source: 'Earthship Volume 1 · Chapter 9', sourcePages: 'PDF pages 179 onward, Chapter 9',
+    sections: [
+      {
+        title: 'Prepare the uneven wall before finishing',
+        text: 'The finishing chapter first deals with the gaps between tire units. Packed material and spacers build out the irregular surface in stages, with drying between applications. The book identifies a point for electrical rough-in before later filling conceals the wall. It then prepares different underlying materials to receive plaster. The important sequence is preparation, concealed work and leveling before the final decorative surface. HQ represents this as separate base and finish operations, so a color choice cannot instantly turn an unfinished shell into a completed wall. Real mixes, service routes and substrate preparation depend on the materials and systems actually used.',
+        question: 'What belongs before a final decorative coat?',
+        answers: ['Substrate preparation, required rough-in and suitable base layers.', 'Covering every unfinished detail so it cannot be seen.', 'Selecting a pigment instead of preparing the wall.'], correct: 0
+      },
+      {
+        title: 'Test the mix and respect drying',
+        text: 'Reynolds distinguishes filling material, scratch coats and finish coats. A scratch coat provides a keyed surface, while the finish mix is adjusted to the local soil’s clay content. He recommends test patches rather than assuming one fixed recipe will work everywhere. The chapter also emphasizes drying between mud applications and preparing the receiving surface for the next layer. HQ compresses these long material processes into explicit stages and checks; it does not ask you to wait real drying times. The absence of a real-time delay in the game must not be read as permission to skip curing or drying on an actual wall.',
+        question: 'Why does the book recommend finish test patches?',
+        answers: ['They make all soils chemically identical.', 'The local material mix must be checked for behavior such as cracking.', 'They eliminate the need for drying between coats.'], correct: 1
+      },
+      {
+        title: 'Finish a usable home, then inspect it',
+        text: 'The chapter includes do-it-yourself methods as well as work that may call for a professional plasterer. Finish choices change the appearance and touch of a room, but cannot repair an unresolved structural or water-entry problem by themselves. HQ’s final stage brings the earlier work together: the mass-wall shape becomes a continuous finished surface while the doorway and interior remain accessible. Review the assembled home, verify that required stages are complete and preserve the option to revisit the lessons. The completion reward marks a learning and gameplay milestone; it is not a statement that a real building is ready for occupancy or that every optional utility has been installed.',
+        question: 'What does completing Volume 1 in HQ establish?',
+        answers: ['A real-world occupancy approval for any similar building.', 'Proof that utilities can be ignored in a real home.', 'Completion of the game’s taught shell-building sequence and checks.'], correct: 2
+      }
+    ]
+  }
+];
+
+/* Earthship Volume I: original staged construction, independent of legacy builds. */
+const ES_JOBS = {
+  design:{title:'Design',chapter:3,requires:[],test:'The footprint leaves an entrance and a connected greenhouse corridor.',answer:'Keep circulation and solar access in the plan.'},
+  materials:{title:'Materials',chapter:5,requires:['design'],test:'The workbench sorts materials by their intended function.',answer:'Match each material to its job before using it.'},
+  structure:{title:'Structure',chapter:4,requires:['materials'],test:'The base and supports form a connected structural assembly.',answer:'Review the whole load path, not isolated parts.'},
+  module:{title:'The U Module',chapter:6,requires:['structure'],test:'The rear and side courses, beams and roof make one enclosed U room.',answer:'Complete lower courses before upper courses and the roof.'},
+  greenhouse:{title:'The Greenhouse',chapter:7,requires:['module'],test:'Glazing encloses the corridor while leaving a usable doorway.',answer:'Preserve ventilation and circulation through the glazed corridor.'},
+  connections:{title:'Assimilation of Modules',chapter:8,requires:['greenhouse'],test:'The entrance, threshold and connecting details make the room accessible.',answer:'Check interfaces and access as carefully as individual components.'},
+  finishes:{title:'Finishes',chapter:9,requires:['connections'],test:'The finish layers and planting bed complete a usable first dwelling.',answer:'Prepare the substrate before applying the final finish.'}
+};
+const ES_PARTS=[];
+function esPart(id,job,label,pos,size,cost,stage=0,kind='box',color=0xb08a65){ES_PARTS.push({id,job,label,pos,size,cost,stage,kind,color})}
+for(const [i,[x,z]]of [[-3,-2.5],[3,-2.5],[-3,4.5],[3,4.5]].entries())esPart('stake'+i,'design','Layout stake '+(i+1),[x,.3,z],[.08,.6,.08],{},0,'stake',0xe4b657);
+esPart('benchlegs','materials','Workbench supports',[-4.8,.4,1],[1.3,.8,.65],{timber:2},0,'bench',0x705037);
+esPart('benchtop','materials','Workbench surface',[-4.8,.86,1],[1.65,.16,.9],{timber:2,hardware:1},1,'box',0xbd9567);
+esPart('rack','materials','Sorted material rack',[-4.8,.5,-1],[1.2,1,.65],{timber:2,hardware:1},2,'rack');
+for(let i=0;i<3;i++)esPart('base'+i,'structure','Prepared base '+(i+1),[-2+i*2,.015,0],[2,.03,5],{earth:2},0,'floor',0x9c7e5c);
+for(const side of [-1,1])esPart('post'+side,'structure','Front structural post',[side*3,1.4,2.5],[.18,2.8,.18],{timber:2,hardware:1},1,'box',0x695038);
+for(let row=0;row<4;row++){
+  for(let i=0;i<3;i++)esPart('rear'+row+'-'+i,'module','Rear tire course '+(row+1),[-2+i*2,.3+row*.6,-2.5],[2,.6,.7],{tires:1,earth:1},row,'tires');
+  for(const side of [-1,1])esPart('side'+row+'-'+side,'module','Side tire course '+(row+1),[side*3,.3+row*.6,0],[.7,.6,4.4],{tires:1,earth:1},row,'tires');
+}
+for(let i=0;i<3;i++)esPart('beam'+i,'module','Roof beam '+(i+1),[0,2.65,-2.3+i*2.3],[6.5,.24,.18],{timber:2,hardware:1},4,'box',0x6e5037);
+for(let i=0;i<2;i++)esPart('roof'+i,'module','Roof enclosure '+(i+1),[-1.55+i*3.1,2.87,0],[3.1,.18,5.7],{timber:2,hardware:1},5,'box',0x705e48);
+for(const side of [-1,1])esPart('ghpost'+side,'greenhouse','Greenhouse frame',[side*3,1.25,4.5],[.15,2.5,.15],{timber:1,hardware:1},0,'box',0x715139);
+esPart('ghlintel','greenhouse','Glazing header',[0,2.5,4.5],[6.2,.15,.15],{timber:2},1,'box',0x715139);
+for(const side of [-1,1]){
+ esPart('frontglass'+side,'greenhouse','Front glazing',[side*1.88,1.23,4.5],[2.24,2.4,.12],{glass:2,hardware:1},2,'glass',0x91c5c5);
+ esPart('sideglass'+side,'greenhouse','Corridor side glazing',[side*3,1.23,3.5],[.12,2.4,1.85],{glass:1,hardware:1},2,'glass',0x91c5c5);
+}
+esPart('ghroof','greenhouse','Greenhouse roof glazing',[0,2.65,3.6],[6.1,.12,2],{glass:3,hardware:2},3,'glass',0x91c5c5);
+esPart('path','connections','Connecting corridor',[0,.02,3.5],[5.7,.04,1.8],{earth:2},0,'floor',0xb9a17f);
+esPart('threshold','connections','Entrance threshold',[0,.04,4.5],[1.4,.08,.5],{timber:1},1,'floor',0x856448);
+esPart('door','connections','Entrance door',[0,1.15,4.5],[1.35,2.3,.14],{timber:2,hardware:2},2,'door',0x8b6543);
+for(const side of [-1,1])esPart('joint'+side,'connections','Module junction trim',[side*3.02,2.58,2.55],[.22,.25,.5],{hardware:1},2,'box',0xc6a37e);
+esPart('finishrear','finishes','Prepared rear wall',[0,1.2,-2.1],[5.4,2.4,.07],{finish:2},0,'box',0xcbab85);
+for(const side of [-1,1])esPart('finishside'+side,'finishes','Prepared side wall',[side*2.61,1.2,0],[.07,2.4,4.8],{finish:2},0,'box',0xcbab85);
+esPart('finishfloor','finishes','Finished interior floor',[0,.04,0],[5.3,.08,4.2],{finish:3},1,'floor',0xb48e64);
+esPart('planter','finishes','Greenhouse planting bed',[1.9,.25,3.55],[1.6,.5,1.2],{timber:2,earth:2},2,'planter',0x8e6844);
+const ES_SHOP={timber:{label:'Timber',price:1,quantity:3},glass:{label:'Glazing',price:2,quantity:2},hardware:{label:'Hardware',price:1,quantity:3},finish:{label:'Finish mix',price:1,quantity:3}};
+let esPlacement=false,esRotation=0,esHover=null,esTarget=null,esHold=false,esWork=0,esJournalTab='overview';
+function esState(){
+ let s=S.earthshipV1;if(!s||typeof s!=='object'||Array.isArray(s))s=S.earthshipV1={};
+ s.version=1;
+ for(const k of ['lessons','built','inventory','verified'])if(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k]))s[k]={};
+ for(const k of Object.keys(ES_SHOP))s.inventory[k]=Number.isFinite(s.inventory[k])?Math.max(0,Math.floor(s.inventory[k])):0;
+ if(s.site&&(!Number.isFinite(s.site.x)||!Number.isFinite(s.site.z)||s.site.x< -24||s.site.x> -13||Math.abs(s.site.z)>7||!Number.isFinite(s.site.r)))s.site=null;
+ return s;
+}
+function esLearned(id){return esState().lessons[id]?.done===true}
+function esParts(id){return ES_PARTS.filter(p=>p.job===id)}
+function esComplete(id){const s=esState();return !!s.site&&esParts(id).every(p=>s.built[p.id]===true)&&s.verified[id]===true}
+function esReady(id){return ES_JOBS[id].requires.every(esComplete)}
+function esStock(k){return k==='earth'||k==='tires'?Number(S.res[k])||0:esState().inventory[k]||0}
+function esCost(cost){return Object.entries(cost).map(([k,n])=>`${n} ${ES_SHOP[k]?.label.toLowerCase()||k}`).join(' · ')||'No materials'}
+function esAffordable(cost){return Object.entries(cost).every(([k,n])=>esStock(k)>=n)}
+function esTransaction(fn){
+ const before=JSON.stringify(S.earthshipV1),res=JSON.stringify(S.res);
+ try{fn();localStorage.setItem(K,JSON.stringify(S));return true}catch(e){S.earthshipV1=JSON.parse(before);S.res=JSON.parse(res);toast('Could not save. Free browser storage and try again.');return false}
+}
+function esWorld(pos,site=esState().site){const c=Math.cos(site.r),s=Math.sin(site.r);return new THREE.Vector3(site.x+pos[0]*c+pos[2]*s,pos[1],site.z-pos[0]*s+pos[2]*c)}
+function esBounds(part){const p=esWorld(part.pos),r=esState().site.r,c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r));return solid(p.x,p.z,part.size[0]*c+part.size[2]*s,part.size[1],part.size[0]*s+part.size[2]*c,p.y-part.size[1]/2)}
+function esDoorBounds(open){const part=ES_PARTS.find(p=>p.id==='door');return open?esBounds({...part,pos:[-part.size[0]/2,part.pos[1],part.pos[2]+part.size[0]/2],size:[part.size[2],part.size[1],part.size[0]]}):esBounds(part)}
+function esActive(part){const s=esState();return !s.built[part.id]&&esReady(part.job)&&!esParts(part.job).some(p=>p.stage<part.stage&&!s.built[p.id])}
+function esCanWork(part){
+ const s=esState();if(!part||!ES_PARTS.includes(part))return 'Unknown component';
+ if(!s.site)return 'Mark your footprint first';if(s.built[part.id])return 'Already assembled';
+ if(!esLearned(part.job))return 'Read Chapter '+ES_JOBS[part.job].chapter+' to unlock';
+ if(!esReady(part.job))return 'Inspect and complete the previous chapter';
+ if(!esActive(part))return 'Finish the lower stage first';
+ const p=G.player.body.position,q=esWorld(part.pos);if(Math.hypot(p.x-q.x,p.z-q.z)>3.35)return 'Move closer to '+part.label.toLowerCase();
+ // Ground layers can be worked while standing on the site; solid walls cannot enclose the player.
+ if(!['floor','stake'].includes(part.kind)&&esBounds(part).intersectsBox(bodyBounds(p.x,p.y,p.z)))return 'Step clear of the component';
+ if(!esAffordable(part.cost))return 'Need '+esCost(Object.fromEntries(Object.entries(part.cost).filter(([k,n])=>esStock(k)<n)));
+ return '';
+}
+function esBuildPart(part){
+ const reason=esCanWork(part);if(reason){toast(reason);return false}
+ if(!esTransaction(()=>{for(const[k,n]of Object.entries(part.cost)){if(k==='earth'||k==='tires')S.res[k]-=n;else esState().inventory[k]-=n}esState().built[part.id]=true}))return false;
+ esRenderWorld();esUpdatePanel();hud();toast(part.label+' assembled');return true;
+}
+function esBuy(k){const item=ES_SHOP[k];if(!item)return false;if(esStock('earth')<item.price){toast('Complete tasks or habits to earn earth');return false}
+ if(!esTransaction(()=>{S.res.earth-=item.price;esState().inventory[k]+=item.quantity}))return false;
+ esUpdatePanel();hud();if($('#es-journal').open)esOpen('supplies');return true;
+}
+function esOpen(tab='overview'){
+ if(!G)show('home');esCancel();setBuild(false);equipped=null;toolsOpen=false;G.keys.clear();esJournalTab=tab;
+ const d=$('#es-journal'),s=esState(),completed=Object.keys(ES_JOBS).filter(esComplete).length;
+ d.innerHTML=`<header class="es-head"><div><span class="es-eyebrow">EARTHSHIP · VOLUME I</span><h2 id="es-title">Build your first dwelling</h2><p>${completed} / 7 chapters commissioned · progress saves automatically</p></div><button class="btn" data-es-close aria-label="Close construction journal">Close</button></header>
+ <div class="es-tabs"><button class="btn ${tab==='overview'?'pri':''}" data-es-tab="overview">Chapter journal</button><button class="btn ${tab==='supplies'?'pri':''}" data-es-tab="supplies">Material yard</button><button class="btn" data-es-visit>Visit site</button></div>
+ ${tab==='supplies'?`<p>Tasks and habits earn earth and tires. Exchange earth for construction supplies here. Costs are game units, not real building quantities.</p><div class="es-stock">${esInventory()}</div><div class="es-cards">${Object.entries(ES_SHOP).map(([k,v])=>`<article><h3>${v.label}</h3><p>${v.quantity} units for ${v.price} earth</p><button class="btn" data-es-buy="${k}" ${esStock('earth')<v.price?'disabled':''}>Acquire ${v.label.toLowerCase()}</button></article>`).join('')}</div><p class="mut">No supplies are consumed until a component is successfully assembled. There is no timed decay or penalty for taking a break.</p>`:
+ `<p class="es-intro">Read a chapter, answer its checks, then assemble its blueprint on site. Hold <kbd>E</kbd> or the left mouse button near an outlined component to work. Inspect the completed chapter to unlock the next project.</p><div class="es-cards">${Object.entries(ES_JOBS).map(([id,j])=>{const parts=esParts(id),n=parts.filter(p=>s.built[p.id]).length,done=esComplete(id),ready=esReady(id);return `<article class="${done?'es-done':''}"><span class="es-eyebrow">CHAPTER ${j.chapter} · ${done?'COMPLETE':!ready?'PREREQUISITE':esLearned(id)?'BLUEPRINT READY':'STUDY'}</span><h3>${j.title}</h3><p>${n} / ${parts.length} components${!ready?' · Needs '+j.requires.map(r=>ES_JOBS[r].title).join(', '):''}</p><progress max="${parts.length}" value="${n}" aria-label="${j.title} construction progress"></progress><div class="es-actions"><button class="btn" data-es-read="${id}">${esLearned(id)?'Review':'Read chapter'}</button>${id==='design'&&!s.site?`<button class="btn pri" data-es-place ${!esLearned(id)?'disabled':''}>Place blueprint</button>`:''}${n===parts.length&&!done?`<button class="btn pri" data-es-inspect="${id}">Inspect assembly</button>`:''}</div></article>`}).join('')}</div><p class="mut">The build sequence is adapted for play: materials preparation precedes structural work. Source: Michael Reynolds, Earthship Volume 1, selected chapters 3–9. Learning explanations accompany simplified game assemblies; these are not engineered plans.</p>`}`;
+ d.querySelector('[data-es-close]').onclick=()=>d.close();d.querySelectorAll('[data-es-tab]').forEach(b=>b.onclick=()=>esOpen(b.dataset.esTab));
+ d.querySelectorAll('[data-es-read]').forEach(b=>b.onclick=()=>esRead(b.dataset.esRead));
+ d.querySelectorAll('[data-es-buy]').forEach(b=>b.onclick=()=>esBuy(b.dataset.esBuy));
+ d.querySelectorAll('[data-es-inspect]').forEach(b=>b.onclick=()=>esInspect(b.dataset.esInspect));
+ if(d.querySelector('[data-es-place]'))d.querySelector('[data-es-place]').onclick=esPlaceBlueprint;
+ d.querySelector('[data-es-visit]').onclick=()=>{d.close();const site=s.site||{x:-18,z:0,r:0};const q=esWorld([0,0,7],site);if(!overlaps(bodyBounds(q.x,0,q.z),G.solids))G.player.body.position.copy(q);G.player.vy=0;G.th=site.r;G.ph=.42;G.d=8;esUpdatePanel();$('#cv').focus()};
+ if(!d.open)d.showModal();d.scrollTop=0;
+}
+function esRead(id){
+ const lesson=ES_LESSONS.find(l=>l.id===id);if(!lesson)return;esJournalTab=id;esCancel();G.keys.clear();const d=$('#es-journal'),s=esState();
+ let entry=s.lessons[id]||{step:0,done:false};let step=entry.done?0:Math.min(Math.max(0,Number(entry.step)||0),lesson.sections.length-1);
+ const render=()=>{const section=lesson.sections[step];d.innerHTML=`<header class="es-head"><div><span class="es-eyebrow">${esc(lesson.source)} · ${step+1}/${lesson.sections.length}</span><h2 id="es-title">${esc(lesson.title)}</h2></div><button class="btn" data-es-back>Journal</button></header><div class="es-reading"><h3>${esc(section.title)}</h3><p>${esc(section.text)}</p><form id="es-quiz"><fieldset><legend>${esc(section.question)}</legend>${section.answers.map((a,i)=>`<label><input required type="radio" name="es-answer" value="${i}"> ${esc(a)}</label>`).join('')}</fieldset><p class="es-feedback" role="status"></p><button class="btn pri" type="submit">${step+1===lesson.sections.length?'Complete chapter reading':'Check and continue'}</button></form><p class="mut">Original learning summary drawn from your supplied book. Game units and assemblies simplify the source. Real construction needs project-specific design and verification.</p></div>`;
+ d.querySelector('[data-es-back]').onclick=()=>esOpen();d.querySelector('form').onsubmit=e=>{e.preventDefault();if(new FormData(e.currentTarget).get('es-answer')!==String(section.correct)){d.querySelector('.es-feedback').textContent='Not quite. Revisit the explanation and try again.';return}
+ const next=step+1;if(!esTransaction(()=>{esState().lessons[id]={step:next===lesson.sections.length?0:next,done:entry.done||next===lesson.sections.length}}))return;
+ if(next===lesson.sections.length){toast('Chapter '+lesson.chapter+' reading complete');esUpdatePanel();esOpen();return}step=next;render()};d.scrollTop=0;};
+ if(!d.open)d.showModal();render();
+}
+function esInspect(id){const s=esState(),j=ES_JOBS[id];if(!j||!esLearned(id)||!esReady(id)||!s.site||!esParts(id).every(p=>s.built[p.id]))return false;
+ const d=$('#es-journal');d.innerHTML=`<header class="es-head"><div><span class="es-eyebrow">ASSEMBLY INSPECTION · CHAPTER ${j.chapter}</span><h2 id="es-title">${j.title}</h2></div><button class="btn" data-es-back>Journal</button></header><p>${j.test}</p><form id="es-inspection"><fieldset><legend>Which check matters before commissioning this project?</legend><label><input type="radio" name="inspect" value="0" required> ${j.answer}</label><label><input type="radio" name="inspect" value="1"> Appearance alone proves it is ready.</label><label><input type="radio" name="inspect" value="2"> Skip inspection because all materials were purchased.</label></fieldset><p class="es-feedback" role="status"></p><button class="btn pri">Commission chapter</button></form><p class="mut">This confirms the game assembly only; it is not a real building inspection.</p>`;
+ d.querySelector('[data-es-back]').onclick=()=>esOpen();d.querySelector('form').onsubmit=e=>{e.preventDefault();if(new FormData(e.currentTarget).get('inspect')!=='0'){d.querySelector('.es-feedback').textContent='Inspect the function and connections, not just its appearance.';return}if(esTransaction(()=>esState().verified[id]=true)){esRenderWorld();esUpdatePanel();toast(j.title+' commissioned');esOpen()}};if(!d.open)d.showModal();return true;
+}
+function esPlaceBlueprint(){if(esState().site||!esLearned('design'))return false;$('#es-journal').close();setBuild(false);esPlacement=true;esRotation=0;esHover=null;G.keys.clear();esUpdatePanel();return true}
+function esPlacementReason(site){if(!site||![site.x,site.z,site.r].every(Number.isFinite)||site.x< -24||site.x> -13||Math.abs(site.z)>7)return 'Place inside the marked western construction yard';const c=Math.abs(Math.cos(site.r)),s=Math.abs(Math.sin(site.r)),b=solid(site.x,site.z,12*c+9*s,3.1,9*c+12*s);if(overlaps(b,G.solids))return 'Footprint overlaps an existing structure';const p=G.player.body.position;if(b.intersectsBox(bodyBounds(p.x,p.y,p.z)))return 'Step outside the footprint to place it';return ''}
+function esCommitBlueprint(site){if(!esPlacement||esState().site||!esLearned('design')||esPlacementReason(site))return false;if(!esTransaction(()=>esState().site={...site}))return false;esCancel();esRenderWorld();esUpdatePanel();toast('Blueprint marked. Assemble the four layout stakes.');return true}
+function esInventory(){return ['tires','earth',...Object.keys(ES_SHOP)].map(k=>`<span><b>${esStock(k)}</b> ${ES_SHOP[k]?.label||k}</span>`).join('')}
+function esUpdatePanel(){const panel=$('#es-status');if(!panel)return;const s=esState(),job=Object.keys(ES_JOBS).find(id=>!esComplete(id)),j=ES_JOBS[job];panel.innerHTML=`<span class="es-eyebrow">YOUR EARTHSHIP · VOLUME I</span><strong>${!job?'Your first dwelling is complete':esPlacement?'Choose your footprint':j.title}</strong><span>${!job?'Enter your home. Review any chapter in the journal.':!esLearned(job)?'Read Chapter '+j.chapter+' to unlock this blueprint':!s.site?'Place your blueprint in the western yard':esParts(job).every(p=>s.built[p.id])?'Inspect the assembly in your chapter journal':'Walk to an outlined part. Hold E or left click to assemble.'}</span><progress max="${ES_PARTS.length}" value="${ES_PARTS.filter(p=>s.built[p.id]).length}" aria-label="Earthship total construction progress"></progress><div class="es-actions"><button class="btn" id="es-open">Chapter journal</button><button class="btn" id="es-supplies">Supplies</button></div>`;$('#es-open').onclick=()=>esOpen();$('#es-supplies').onclick=()=>esOpen('supplies')}
+function esDispose(group){group.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});group.clear()}
+function esMesh(part,ghost=false){const group=new THREE.Group(),[w,h,d]=part.size;
+ const mat=new THREE.MeshLambertMaterial({color:ghost?0xe7bb66:part.color,transparent:ghost||part.kind==='glass',opacity:ghost?.2:part.kind==='glass'?.4:1,depthWrite:!ghost});
+ const box=(x,y,z,a,b,c,m=mat)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),m);o.position.set(x,y,z);group.add(o);return o};
+ if(part.kind==='tires'){
+  const long=w>d?w:d,count=Math.max(2,Math.round(long/.68));
+  for(let i=0;i<count;i++){const t=(i+.5)/count*long-long/2;const tire=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,h,12),mat.clone());tire.material.color.setHex(ghost?0xe7bb66:0x4b4339);tire.position.set(w>d?t:0,0,w>d?0:t);group.add(tire);const earth=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,h+.015,10),mat.clone());earth.material.color.setHex(ghost?0xe7bb66:0xa4865f);earth.position.copy(tire.position);group.add(earth)}
+ }else if(part.kind==='bench'){for(const x of [-w/2+.1,w/2-.1])box(x,0,0,.16,h,d)}
+ else if(part.kind==='rack'){box(0,-.4,0,w,.1,d);box(0,.4,0,w,.1,d);for(const x of [-.5,.5])box(x,0,0,.1,h,.1)}
+ else {box(0,0,0,w,h,d);if(part.kind==='glass'){const wood=new THREE.MeshLambertMaterial({color:ghost?0xe7bb66:0x74583d,transparent:ghost,opacity:ghost?.25:1});if(h>w){box(0,0,-d/2,.13,h,.08,wood);box(0,0,d/2,.13,h,.08,wood)}else if(h>d){for(const x of [-w/2,w/2])box(x,0,0,.08,h,.15,wood);box(0,0,0,.07,h,.15,wood)}}if(part.kind==='planter'){const soil=new THREE.MeshLambertMaterial({color:0x51673d});box(0,h/2+.03,0,w-.12,.12,d-.12,soil)}if(part.kind==='door'){const handle=new THREE.MeshLambertMaterial({color:0xd4b764});box(.45,0,.11,.08,.08,.08,handle)}}
+ group.position.set(...part.pos);group.userData.part=part;return group;
+}
+function esRenderWorld(){if(!G?.es)return;const s=esState();G.solids=G.solids.filter(b=>!G.esSolids.has(b));G.esSolids.clear();esDispose(G.es);G.esTargets=[];G.esDoor=null;
+ if(!s.site)return;G.es.position.set(s.site.x,0,s.site.z);G.es.rotation.y=s.site.r;
+ for(const part of ES_PARTS){const built=s.built[part.id]===true;if(!built&&!esActive(part))continue;const mesh=esMesh(part,!built);G.es.add(mesh);
+  if(!built){G.esTargets.push(mesh);continue}
+  if(part.kind==='door'){mesh.position.x-=part.size[0]/2;mesh.children.forEach(c=>c.position.x+=part.size[0]/2);mesh.rotation.y=s.doorOpen?-Math.PI/2:0;G.esDoor={mesh,part};const b=esDoorBounds(s.doorOpen);G.solids.push(b);G.esSolids.add(b);continue}
+  if(!['floor','stake'].includes(part.kind)){const b=esBounds(part);G.solids.push(b);G.esSolids.add(b)}
+ }
+ G.es.updateMatrixWorld(true);
+}
+function esCancel(){esHold=false;esWork=0;esTarget=null;esPlacement=false;esHover=null;if(G?.esPreview)G.esPreview.visible=false}
+function esToggleDoor(){const s=esState();if(!G.esDoor)return false;const q=esWorld(G.esDoor.part.pos),p=G.player.body.position;if(Math.hypot(p.x-q.x,p.z-q.z)>2)return false;
+ if(esDoorBounds(!s.doorOpen).intersectsBox(bodyBounds(p.x,p.y,p.z))){toast('Step clear of the doorway');return true}
+ if(esTransaction(()=>s.doorOpen=!s.doorOpen))esRenderWorld();return true;
+}
+function esInit(){
+ esState();G.es=new THREE.Group();G.esPreview=new THREE.Group();G.esSolids=new Set();G.sc.add(G.es,G.esPreview);G.esPreview.visible=false;
+ for(const [pos,size] of [[[0,.025,1],[6.8,.05,8]],[[0,.12,-2.5],[6.7,.18,.7]],[[-3,.12,0],[.7,.18,5]],[[3,.12,0],[.7,.18,5]],[[0,.12,4.5],[6.2,.18,.12]]])G.esPreview.add(esMesh({pos,size,kind:'floor'},true));
+ G.esHammer=new THREE.Group();block(G.esHammer,0x8a6948,0,-.58,.02,.06,.34,.06);block(G.esHammer,0x59605a,0,-.72,.02,.25,.12,.13);G.player.limbs[0].arm.add(G.esHammer);G.esHammer.visible=false;
+ const yard=block(G.sc,0xb5a07b,-18,-.015,0,22,.025,24);yard.userData.esYard=true;
+ const grid=new THREE.GridHelper(22,11,0xa88755,0xb49a72);grid.position.set(-18,.012,0);G.sc.add(grid);
+ block(G.sc,0x594731,-10,.9,7,.18,1.8,.18);block(G.sc,0xe2bb70,-10,1.7,7,1.8,.65,.12);
+ const d=document.createElement('dialog');d.id='es-journal';d.setAttribute('aria-labelledby','es-title');document.body.append(d);d.addEventListener('close',()=>{G.keys.clear();esHold=false;esWork=0;$('#cv').focus({preventScroll:true})});
+ const panel=document.createElement('aside');panel.id='es-status';panel.setAttribute('aria-label','Earthship construction objective');$('#hs').append(panel);
+ const work=document.createElement('div');work.id='es-work';work.setAttribute('role','status');$('#hs').append(work);
+ const cv=$('#cv');let pointer=null;
+ const rayAt=e=>{const r=cv.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),G.cam);return ray};
+ const aimed=e=>{const ray=rayAt(e),hits=ray.intersectObjects(G.esTargets||[],true);if(!hits.length)return null;let obj=hits[0].object;while(obj&&!obj.userData.part)obj=obj.parent;return obj?.userData.part||null};
+ cv.addEventListener('pointermove',e=>{if(esPlacement){const h=rayAt(e).intersectObject(G.gr)[0];esHover=h?{x:Math.round(h.point.x),z:Math.round(h.point.z),r:esRotation}:null}if(pointer&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>6){esHold=false;esWork=0;pointer=null}});
+ cv.addEventListener('pointerdown',e=>{if(e.button!==0||build||equipped||d.open)return;if(esPlacement){e.stopImmediatePropagation();cv.focus();if(!esCommitBlueprint(esHover))toast(esPlacementReason(esHover));return}const part=aimed(e);if(part){e.stopImmediatePropagation();cv.focus();pointer={id:e.pointerId,x:e.clientX,y:e.clientY};esTarget=part;esHold=true;esWork=0;cv.setPointerCapture(e.pointerId)}},true);
+ const release=()=>{pointer=null;esHold=false;esWork=0};cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);cv.addEventListener('lostpointercapture',release);cv.addEventListener('pointerleave',release);
+ addEventListener('blur',release);document.addEventListener('visibilitychange',release);
+ addEventListener('keydown',e=>{if($('#home').classList.contains('hide'))return;if(d.open){G.keys.clear();return}if(e.target.closest?.('input,textarea,select,button,[contenteditable]'))return;if(e.code==='KeyE'&&!e.repeat&&!build&&!equipped&&!esPlacement){if(esToggleDoor()){e.preventDefault();e.stopImmediatePropagation();return}if(esTarget){e.preventDefault();e.stopImmediatePropagation();esHold=true;esWork=0}}
+ if(e.code==='KeyR'&&esPlacement){esRotation=(esRotation+Math.PI/2)%(2*Math.PI);if(esHover)esHover.r=esRotation;e.preventDefault();e.stopImmediatePropagation()}
+ if(e.code==='Escape'){esCancel();esUpdatePanel()}
+ },true);
+ addEventListener('keyup',e=>{if(e.code==='KeyE')release()});
+ esRenderWorld();esUpdatePanel();
+}
+function esTick(dt){if(!G?.es)return;const d=$('#es-journal'),status=$('#es-work');G.esHammer.visible=esHold;if(d.open||$('#home').classList.contains('hide')||build||equipped){esHold=false;esWork=0;G.esHammer.visible=false;status.hidden=true;return}
+ if(esPlacement){status.hidden=false;status.innerHTML='<b>Place Earthship blueprint</b><span>Western yard · R rotate · Left click place · Esc cancel</span><span>'+esc(esPlacementReason(esHover)||'Clear footprint — click to mark')+'</span>';G.esPreview.visible=!!esHover;if(esHover){G.esPreview.position.set(esHover.x,0,esHover.z);G.esPreview.rotation.y=esHover.r;G.esPreview.traverse(o=>{if(o.isMesh)o.material.color.setHex(esPlacementReason(esHover)?0xe17462:0x8ccf9f)})}return}
+ const s=esState(),p=G.player.body.position;
+ if(!s.site){status.hidden=true;return}
+ if(!esHold){let best=Infinity;esTarget=null;for(const part of ES_PARTS){if(!esActive(part))continue;const q=esWorld(part.pos),dist=Math.hypot(q.x-p.x,q.z-p.z);if(dist<3.35&&dist<best){best=dist;esTarget=part}}}
+ if(G.esDoor){const q=esWorld(G.esDoor.part.pos);if(Math.hypot(p.x-q.x,p.z-q.z)<2&&!esHold){status.hidden=false;status.innerHTML='<b>'+(s.doorOpen?'E · Close entrance door':'E · Open entrance door')+'</b><span>Step clear of the doorway before closing.</span>';return}}
+ if(!esTarget){status.hidden=true;return}
+ const reason=esCanWork(esTarget);status.hidden=false;const targetMesh=G.esTargets.find(m=>m.userData.part===esTarget);for(const m of G.esTargets)m.traverse(o=>{if(o.isMesh){o.material.opacity=m===targetMesh ? .48 : .16;o.material.color.setHex(m===targetMesh?(reason?0xd77a62:0x9bd6ac):0xe7bb66)}});
+ if(esHold){if(reason){esHold=false;esWork=0;toast(reason)}else {esWork+=dt;const swing=Math.sin(esWork*24)*.55;G.player.limbs[0].arm.rotation.x=-.9+swing;if(esWork>=.85){const part=esTarget;esHold=false;esWork=0;esTarget=null;esBuildPart(part);return}}}
+ status.innerHTML=`<b>${esc(esTarget.label)}</b><span>${esc(Object.entries(esTarget.cost).map(([k,n])=>`${ES_SHOP[k]?.label||k}: ${esStock(k)} / ${n} needed`).join(' · ')||'No materials needed')}</span><span>${esc(reason||'Hold E or left mouse button to assemble')}</span><progress max=".85" value="${esWork}" aria-label="Assembly progress"></progress>`;
+}
+
 show('morning');
 </script></body></html>

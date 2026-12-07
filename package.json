@@ -1,0 +1,11 @@
+{
+  "name": "life-hq-homestead",
+  "private": true,
+  "scripts": {
+    "test": "node tests/earthship.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "three": "0.128.0"
+  }
+}
