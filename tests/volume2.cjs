@@ -16,13 +16,13 @@ let browser;
  await page.waitForFunction(()=>typeof HQ_VOLUME2!=='undefined'&&typeof hqState==='function'&&typeof hqSim==='function');
  const manifest=await page.evaluate(()=>{
   show('home');
-  const ids=HQ_VOLUME2.map(l=>l.id),all=new Set(Object.keys(ES_JOBS)),visiting=new Set(),visited=new Set();
+  const ids=HQ_VOLUME2.map(l=>l.id),all=new Set(Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id))),visiting=new Set(),visited=new Set();
   const visit=id=>{if(visiting.has(id))throw Error('Dependency cycle at '+id);if(visited.has(id))return;visiting.add(id);for(const dep of ES_JOBS[id].requires){if(!all.has(dep))throw Error('Missing prerequisite '+dep+' for '+id);visit(dep)}visiting.delete(id);visited.add(id)};
   for(const id of all)visit(id);
   if(ids.length!==new Set(ids).size)throw Error('Duplicate Volume II lesson ids');
   for(const lesson of HQ_VOLUME2){if(!ES_JOBS[lesson.id])throw Error('Missing job '+lesson.id);if(lesson.sections.length!==3)throw Error('Expected three learning sections '+lesson.id);for(const s of lesson.sections){if(!s.text||!s.question||s.answers.length<3||!s.answers[s.correct])throw Error('Invalid learning section '+lesson.id)}}
   S.tasks.push({id:'v2-legacy',t:'Keep my existing task',col:'Inbox',done:false});S.lessons.wall=1;S.walls.push({x:0,z:0,r:0});S.res={...S.res,tires:10000,earth:10000};save();
-  return {context:!!G.R.getContext(),lessons:ids.length,chapters:HQ_VOLUME2.map(l=>l.chapter),parts:ES_PARTS.length,volume2Parts:ES_PARTS.filter(p=>ids.includes(p.job)).length};
+  return {context:!!G.R.getContext(),lessons:ids.length,chapters:HQ_VOLUME2.map(l=>l.chapter),parts:ES_PARTS.filter(p=>(HQ_V1_IDS.includes(p.job)||HQ_VOLUME2.some(l=>l.id===p.job))).length,volume2Parts:ES_PARTS.filter(p=>ids.includes(p.job)).length};
  });
  assert(manifest.context);assert.equal(manifest.lessons,12);assert.deepEqual([...manifest.chapters].sort((a,b)=>a-b),Array.from({length:12},(_,i)=>i+1));assert(manifest.volume2Parts>=24,'Volume II must contain actual staged components');
  console.log('PASS: twelve selected Volume II chapters, meaningful reading, components, acyclic prerequisites');
@@ -48,7 +48,7 @@ let browser;
  const build=await page.evaluate(()=>{
   const check=(ok,m)=>{if(!ok)throw Error(m)},state=esState();
   state.site={x:-18,z:0,r:0};state.built={};state.verified={};
-  for(const id of Object.keys(ES_JOBS))state.lessons[id]={step:0,done:true};
+  for(const id of Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id)))state.lessons[id]={step:0,done:true};
   for(const k of Object.keys(ES_SHOP))state.inventory[k]=10000;
   const firstNew=ES_PARTS.find(p=>p.job===HQ_VOLUME2[0].id);G.player.body.position.copy(esWorld(firstNew.pos));
   check(!!esCanWork(firstNew),'Volume II construction must wait for Volume I prerequisites');
@@ -69,9 +69,9 @@ let browser;
   };
   let missingChecked=false,remoteChecked=false,duplicateChecked=false,completed=0;
   const richRes=JSON.parse(JSON.stringify(S.res)),richInv=JSON.parse(JSON.stringify(state.inventory));
-  for(let pass=0;pass<ES_PARTS.length*2;pass++){
+  for(let pass=0;pass<ES_PARTS.filter(p=>(HQ_V1_IDS.includes(p.job)||HQ_VOLUME2.some(l=>l.id===p.job))).length*2;pass++){
    let changed=false;
-   for(const id of Object.keys(ES_JOBS)){
+   for(const id of Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id))){
     if(esComplete(id))continue;
     if(esInspect(id)){
      const d=document.querySelector('#es-journal'),form=d.querySelector('form');
@@ -79,7 +79,7 @@ let browser;
      if(d.open)d.close();if(esComplete(id))changed=true;
     }
    }
-   for(const part of ES_PARTS){
+   for(const part of ES_PARTS.filter(p=>(HQ_V1_IDS.includes(p.job)||HQ_VOLUME2.some(l=>l.id===p.job)))){
     if(esState().built[part.id]||!stand(part))continue;
     if(HQ_VOLUME2.some(l=>l.id===part.job)){
      if(!remoteChecked){const old=G.player.body.position.clone();G.player.body.position.set(42,0,42);check(!esBuildPart(part),'remote work rejected');G.player.body.position.copy(old);remoteChecked=true}
@@ -89,10 +89,10 @@ let browser;
    }
    if(!changed)break;
   }
-  const stalled=ES_PARTS.filter(p=>!esState().built[p.id]).map(p=>({id:p.id,reason:esCanWork(p)}));
+  const stalled=ES_PARTS.filter(p=>(HQ_V1_IDS.includes(p.job)||HQ_VOLUME2.some(l=>l.id===p.job))&&!esState().built[p.id]).map(p=>({id:p.id,reason:esCanWork(p)}));
   check(stalled.length===0,'Components inaccessible or progression stalled: '+JSON.stringify(stalled));
-  check(Object.keys(ES_JOBS).every(esComplete),'All selected projects must commission successfully');
-  save();return {completed,parts:ES_PARTS.length,missingChecked,remoteChecked,duplicateChecked};
+  check(Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id)).every(esComplete),'All selected projects must commission successfully');
+  save();return {completed,parts:ES_PARTS.filter(p=>(HQ_V1_IDS.includes(p.job)||HQ_VOLUME2.some(l=>l.id===p.job))).length,missingChecked,remoteChecked,duplicateChecked};
  });
  assert.equal(build.completed,build.parts);assert(build.missingChecked&&build.remoteChecked&&build.duplicateChecked);
  console.log('PASS: full Volume I + II collision-free assembly, prerequisites, inspections, resource/range/duplicate protection',build.parts);
@@ -162,7 +162,7 @@ let browser;
  await page.evaluate(()=>{document.querySelector('#es-journal').close();save()});
  console.log('PASS: open Systems panel continues simulation and refreshes displayed balances');
  await page.reload();
- const persisted=await page.evaluate(()=>{show('home');return {parts:Object.keys(esState().built).length,expected:ES_PARTS.length,complete:Object.keys(ES_JOBS).every(esComplete),systems:JSON.parse(JSON.stringify(hqState())),task:S.tasks.some(t=>t.id==='v2-legacy'),legacy:S.walls.length>0&&S.lessons.wall===1}});
+ const persisted=await page.evaluate(()=>{show('home');return {parts:Object.keys(esState().built).length,expected:ES_PARTS.filter(p=>(HQ_V1_IDS.includes(p.job)||HQ_VOLUME2.some(l=>l.id===p.job))).length,complete:Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id)).every(esComplete),systems:JSON.parse(JSON.stringify(hqState())),task:S.tasks.some(t=>t.id==='v2-legacy'),legacy:S.walls.length>0&&S.lessons.wall===1}});
  assert.equal(persisted.parts,persisted.expected);assert(persisted.complete&&persisted.task&&persisted.legacy);assert.equal(persisted.systems.ventOpen,systems.ventOpen);
  console.log('PASS: completed projects, system settings and legacy data survive reload');
  await page.evaluate(()=>{window.__v2Now=Date.now;Date.now=()=>14400000;G.player.body.position.set(8,0,23);G.th=.1;G.ph=.6;G.d=15;followPlayer();frame()});
@@ -182,7 +182,7 @@ let browser;
  });
  page.once('dialog',d=>d.accept(JSON.stringify(v1)));await page.locator('#im').click();
  const migrated=await page.evaluate(()=>{
-  show('home');return {parts:Object.keys(esState().built).length,v1:HQ_V1_IDS.every(esComplete),v2:HQ_VOLUME2.some(l=>esComplete(l.id)),water:hqState().water,reuseWater:hqState().reuseWater,power:hqState().power,hotWater:hqState().hotWater,site:!!esState().site,task:S.tasks.some(t=>t.id==='v2-legacy'),solarReady:esReady('v2_solar'),lightingReady:esReady('v2_lighting'),v1Meshes:G.es.children.filter(c=>c.userData.part&&c.userData.part.volume!==2).length,newBuiltMeshes:G.es.children.filter(c=>c.userData.part?.volume===2&&esState().built[c.userData.part.id]).length};
+  show('home');return {parts:Object.keys(esState().built).length,v1:HQ_V1_IDS.every(esComplete),v2:HQ_VOLUME2.some(l=>esComplete(l.id)),water:hqState().water,reuseWater:hqState().reuseWater,power:hqState().power,hotWater:hqState().hotWater,site:!!esState().site,task:S.tasks.some(t=>t.id==='v2-legacy'),solarReady:esReady('v2_solar'),lightingReady:esReady('v2_lighting'),v1Meshes:G.es.children.filter(c=>c.userData.part&&HQ_V1_IDS.includes(c.userData.part.job)).length,newBuiltMeshes:G.es.children.filter(c=>c.userData.part?.volume===2&&esState().built[c.userData.part.id]).length};
  });
  assert(migrated.parts===55&&migrated.v1&&!migrated.v2&&migrated.site&&migrated.task&&migrated.solarReady&&!migrated.lightingReady);
  assert(migrated.water===0&&migrated.reuseWater===0&&migrated.power===0&&migrated.hotWater===0&&migrated.v1Meshes===55&&migrated.newBuiltMeshes===0);

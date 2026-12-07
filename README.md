@@ -67,6 +67,38 @@ The new utility state is stored in `earthshipV1.systems` inside the existing `li
 
 `npm test` runs both the Volume I regression suite and `tests/volume2.cjs`. Volume II checks cover all 91 assemblies, dependencies, reader persistence, stair ascent, skylight collision, finite power and water, distinct fresh/reuse budgets, hot-water transfer, live dashboard controls, and save/import compatibility.
 
+## The Self-Sufficient Backyard
+
+Open **Chapter journal → Backyard** for the ten selected chapters and the aquaponics supplement. These add 33 original reading sections, knowledge checks, commissioning inspections, and 33 staged components. There are now 30 curriculum modules and 124 construction components across Earthship I, Earthship II and Backyard. Survival and FM 31-50 chapters are not included in this update.
+
+The lessons are grounded in the supplied *The Self-Sufficient Backyard* by Ron and Johanna Melchiore, with PDF page locators. The aquaponics lesson uses the supplement included in that uploaded PDF. The book itself is not distributed with the game. Lessons explain the source concepts; the production rates, generic seeds/animals, material quantities and progression timers are game abstractions.
+
+| Selected chapter | Implemented project and operation |
+| --- | --- |
+| 5. Homestead Water | Outdoor storage and distribution; commissioned fresh-water capacity expands from 60 to 100 |
+| 6. House Floor Planning | A 3×3 layout exercise checks distinct kitchen/storage/work zones, a clear central passage, and kitchen/storage proximity; the approved plan saves |
+| 7. Off Grid Power | Additional array/storage; energy capacity expands from 50 to 100 and peak daylight generation from 1.2 to 1.8 game units/second |
+| 8. The Orchard | Acquire planting stock, maintain irrigation and harvest mature fruit |
+| 9. Homestead Gardening | Plant with a saved seed or purchased starter seed, irrigate, grow and harvest food plus scraps |
+| 11. Seed Saving | An eligible mature harvest plus 1 food becomes 3 saved seed units; the same harvest cannot be claimed twice |
+| 12. Food Preservation | 2 food plus 2 energy becomes 2 preserved units; opening one returns 1 food without duplication |
+| 13. Busy as Bees | Acquire a colony, provide planted garden/orchard forage, collect mature honey and receive a modest pollination bonus |
+| 14. Introduction to Chickens | Acquire a flock; finite purchased feed and fresh drinking water support egg production |
+| 15. Composting | Process 2 tracked harvest scraps, manage moisture/turning, collect finished compost and spend it on a limited garden boost |
+| Aquaponics supplement | Assemble frame/tank/grow bed, transfer fresh water, run powered biological cycling, stock fish, feed and maintain circulation, then harvest a mature batch |
+
+**Farm management** provides live stock and production controls. You can also press **E** near a completed Backyard project to open its management panel. **Visit project** finds a clear arrival location. The farm plots are fixed outdoor projects with the same component-by-component, nearby held-key/mouse assembly as Earthship construction.
+
+The planning project requires the Volume I dwelling. Water and power expansions depend on their corresponding Volume II systems; planting and animals require outdoor water infrastructure, while preservation and aquaponics also need the power branch. The journal shows every prerequisite; reading ahead does not bypass construction gates.
+
+Garden/orchard/compost irrigation consumes reuse water before fresh water. Poultry drinking and fish make-up water consume fresh water only. Filling the fish tank transfers up to 20 units from fresh storage into its separate 30-unit tank. Starting cycling requires at least 20 tank water, stored power and a 1-earth culture charge. Stocking costs 2 earth and remains locked until cycling reaches 100%. Circulation consumes power, feed is finite, and missing supplies pause growth and can lower the simulated fish-health indicator. The accelerated cycling meter is not a real water-quality test. No fish death, breeding, seasons or complete disease model is simulated.
+
+Construction, stocking, planting, harvesting, preservation and composting recheck their prerequisites/resources. A mature batch can be harvested once and must regrow or be replenished. Animals do not appear as productive stock merely because their housing is built. Failed material/stock saves roll back spending. Simulation runs while Homestead or the live Systems/Farm management panel is open; it pauses on other app tabs, during reading, and while the app is closed.
+
+State is stored under `earthshipV1.backyard` within the original `lifehq.v1` save. Importing an Earthship-only backup preserves its 91 components and initializes the new farm state empty. Existing tasks, habit records, guides, range equipment and legacy resource simulation remain unchanged.
+
+`npm test` now runs all three suites, including `tests/backyard.cjs`. The Backyard suite verifies all 124 assemblies, chapter gates, dark/dry growth pauses, fresh/reuse separation, seed eligibility, pantry conservation, finite compost and animal inputs, cycling before fish stocking, loss of pump power, duplicate-harvest rejection, failed-save recovery, real management controls, persistence and older-save imports.
+
 | Control | Action |
 | --- | --- |
 | W, A, S, D | Walk relative to the camera |
