@@ -19,7 +19,7 @@ let browser;
     S.tasks.push({id:'es-legacy',t:'Legacy preservation',col:'Inbox',done:false});
     S.walls.push({x:0,z:0,r:0});S.lessons.wall=1;S.res={...S.res,tires:1000,earth:1000};save();
     show('home');
-    return {context:!!G.R.getContext(),parts:ES_PARTS.length,lessons:ES_LESSONS.length};
+    return {context:!!G.R.getContext(),parts:ES_PARTS.filter(p=>p.volume!==2).length,lessons:ES_LESSONS.filter(l=>!l.id.startsWith('v2_')).length};
   });
   assert(initial.context,'WebGL context');assert.equal(initial.lessons,7,'selected Volume 1 chapters');assert(initial.parts>15,'component construction, not a single finished building');
   console.log('PASS: WebGL, seven lessons and staged components');
@@ -62,11 +62,11 @@ let browser;
     check(!esCommitBlueprint({x:-18,z:0,r:0}),'Blueprint cannot enclose player');
     G.player.body.position.set(-10,0,7);
     check(esCommitBlueprint({x:-18,z:0,r:0}),'Clear footprint can be placed');
-    for(const id of Object.keys(ES_JOBS))state.lessons[id]={step:99,done:true};
+    for(const id of Object.keys(ES_JOBS).filter(id=>!ES_JOBS[id].book||ES_JOBS[id].book==='v1'))state.lessons[id]={step:99,done:true};
     state.inventory={timber:1000,glass:1000,hardware:1000,finish:1000};
     G.player.body.position.set(-18,0,5);
     esRenderWorld();
-    const first=ES_PARTS.find(p=>!esCanWork(p));
+    const first=ES_PARTS.filter(p=>p.volume!==2).find(p=>!esCanWork(p));
     check(first,'At least one part can be worked after learning');
     const before=JSON.stringify(state.built);
     G.player.body.position.set(35,0,35);
@@ -91,9 +91,9 @@ let browser;
     check(!esBuildPart(first),'duplicate build rejected');
     check(JSON.stringify({res:S.res,inv:state.inventory})===once,'duplicate does not spend twice');
     let completed=1,stalled=[];
-    for(let pass=0;pass<ES_PARTS.length;pass++){
+    for(let pass=0;pass<ES_PARTS.filter(p=>p.volume!==2).length;pass++){
       let changed=false;
-      for(const id of Object.keys(ES_JOBS)){
+      for(const id of Object.keys(ES_JOBS).filter(id=>!ES_JOBS[id].book||ES_JOBS[id].book==='v1')){
         if(!esComplete(id)&&esInspect(id)){
           const d=document.querySelector('#es-journal');
           d.querySelector('input[value="0"]').checked=true;
@@ -102,7 +102,7 @@ let browser;
           changed=true;
         }
       }
-      for(const part of ES_PARTS){
+      for(const part of ES_PARTS.filter(p=>p.volume!==2)){
         if(state.built[part.id])continue;
         if(stand(part)){
           if(Object.keys(part.cost).length&&!state.materialChecked){
@@ -115,8 +115,8 @@ let browser;
       }
       if(!changed)break;
     }
-    stalled=ES_PARTS.filter(p=>!state.built[p.id]).map(p=>({id:p.id,reason:esCanWork(p)}));
-    check(completed===ES_PARTS.length,'Every component reachable in prerequisite order: '+JSON.stringify(stalled));
+    stalled=ES_PARTS.filter(p=>p.volume!==2).filter(p=>!state.built[p.id]).map(p=>({id:p.id,reason:esCanWork(p)}));
+    check(completed===ES_PARTS.filter(p=>p.volume!==2).length,'Every component reachable in prerequisite order: '+JSON.stringify(stalled));
     save();
     return {completed,remaining:stalled,resources:S.res,inventory:state.inventory};
   });
@@ -124,7 +124,7 @@ let browser;
   await page.screenshot({path:path.join(output,'earthship-browser-check.png')});
   await page.reload();
   const persisted=await page.evaluate(()=>{
-    show('home');return {built:Object.keys(esState().built).length,parts:ES_PARTS.length,task:S.tasks.some(t=>t.id==='es-legacy'),wall:S.walls.some(w=>w.x===0&&w.z===0),guide:S.lessons.wall};
+    show('home');return {built:Object.keys(esState().built).length,parts:ES_PARTS.filter(p=>p.volume!==2).length,task:S.tasks.some(t=>t.id==='es-legacy'),wall:S.walls.some(w=>w.x===0&&w.z===0),guide:S.lessons.wall};
   });
   assert.equal(persisted.built,persisted.parts,'construction persists');assert(persisted.task&&persisted.wall&&persisted.guide===1,'legacy save fields persist');
   console.log('PASS: reload keeps construction, tasks, original structures and old guide unlocks');
@@ -143,7 +143,7 @@ let browser;
   console.log('PASS: quiz and inspection retry correctly after failed storage');
 
   const interaction=await page.evaluate(()=>{
-    const check=(ok,m)=>{if(!ok)throw Error(m)},s=esState(),door=ES_PARTS.find(p=>p.kind==='door'),q=esWorld(door.pos);
+    const check=(ok,m)=>{if(!ok)throw Error(m)},s=esState(),door=ES_PARTS.filter(p=>p.volume!==2).find(p=>p.kind==='door'),q=esWorld(door.pos);
     G.player.body.position.set(q.x,0,q.z+1);s.doorOpen=false;esRenderWorld();
     G.th=0;G.keys.add('KeyW');for(let i=0;i<35;i++)movePlayer(.016);G.keys.clear();
     check(G.player.body.position.z>q.z,'closed entrance blocks walking');
@@ -160,7 +160,7 @@ let browser;
     check(!bought&&JSON.stringify(esState().inventory)===before&&S.res.earth===earth,'failed save rolls back purchase');
     // Restore a clean rotated worksite to exercise live input.
     esState().site={x:-18,z:0,r:Math.PI/2};esState().built={};esState().verified={};esRenderWorld();
-    const part=ES_PARTS[0],point=esWorld(part.pos);
+    const part=ES_PARTS.filter(p=>p.volume!==2)[0],point=esWorld(part.pos);
     G.player.body.position.set(point.x,0,point.z+2);G.th=0;G.ph=.45;G.d=6;followPlayer();esTick(.01);
     return {part:part.id};
   });
@@ -170,7 +170,7 @@ let browser;
   await page.keyboard.down('e');await page.waitForFunction(id=>!!esState().built[id],interaction.part,{timeout:10000});await page.keyboard.up('e');
   assert(await page.evaluate(id=>!!esState().built[id],interaction.part),'hold E completes rotated-site component');
   const aim=await page.evaluate(()=>{
-    const part=ES_PARTS.find(p=>p.job==='design'&&!esState().built[p.id]),q=esWorld(part.pos);
+    const part=ES_PARTS.filter(p=>p.volume!==2).find(p=>p.job==='design'&&!esState().built[p.id]),q=esWorld(part.pos);
     G.player.body.position.set(q.x,0,q.z+2);G.th=0;G.ph=.45;G.d=6;followPlayer();
     const v=q.clone().project(G.cam),r=document.querySelector('#cv').getBoundingClientRect();
     return {id:part.id,x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2};
@@ -180,7 +180,7 @@ let browser;
   console.log('PASS: door inside/outside safety, failed-save rollback, rotated worksite, canceled and completed E holds, aimed pointer hold');
   await page.evaluate(()=>{
     const s=esState();s.site={x:-18,z:0,r:0};s.built={};s.verified={design:true,materials:true,structure:true};
-    for(const p of ES_PARTS)if(['design','materials','structure'].includes(p.job)||(p.job==='module'&&p.stage<=1))s.built[p.id]=true;
+    for(const p of ES_PARTS.filter(p=>p.volume!==2))if(['design','materials','structure'].includes(p.job)||(p.job==='module'&&p.stage<=1))s.built[p.id]=true;
     esRenderWorld();esUpdatePanel();
     G.player.body.position.set(-16,0,6);G.th=.6;G.ph=.65;G.d=13;followPlayer();G.sun.intensity=1;G.amb.intensity=1;G.R.render(G.sc,G.cam);
   });

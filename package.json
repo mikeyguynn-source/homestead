@@ -2,7 +2,7 @@
   "name": "life-hq-homestead",
   "private": true,
   "scripts": {
-    "test": "node tests/earthship.cjs"
+    "test": "node tests/earthship.cjs && node tests/volume2.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1",
