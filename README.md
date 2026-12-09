@@ -32,7 +32,7 @@ This takes inspiration from the resource/unlock and visible assembly loop of *Me
 
 With Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. Optionally set `LIFEHQ_TEST_BROWSER` to an installed Chrome/Chromium executable. `LIFEHQ_PLAYWRIGHT` and `LIFEHQ_THREE_FILE` can point to already-installed test dependencies. No dependencies are needed to play the game.
 
-The four suites use isolated browser contexts and cover the 193-component curriculum. The original Volume I suite checks its 55-component progression, lesson gates and resumed reading, placement bounds, distance and material checks, repeated actions, real E/mouse holds and cancellation, rotated sites, entrance collision/interior access, failed-storage rollback, reload persistence, and old-backup import. Screenshots are written to ignored `.test-output/`.
+The five suites use isolated browser contexts and cover the 193-component curriculum plus the six-mission defense campaign. The original Volume I suite checks its 55-component progression, lesson gates and resumed reading, placement bounds, distance and material checks, repeated actions, real E/mouse holds and cancellation, rotated sites, entrance collision/interior access, failed-storage rollback, reload persistence, and old-backup import. Screenshots are written to ignored `.test-output/`.
 
 ## Earthship Volume II: systems and components
 
@@ -151,7 +151,42 @@ Open **Practice** in the Homestead status panel or **Practice board** in the jou
 
 Training state lives in `earthshipV1.training` inside the original `lifehq.v1` save. Existing Earthship, Backyard, task, habit, tool and dashboard records remain compatible. Importing a pre-training backup preserves its 124 built components and initializes training empty; importing a legacy backup removes old training meshes and collision. Failed action saves roll back their spending and state. Fire and navigation advance while walking in Homestead; the Practice board keeps fuel and homestead production running while open and pauses route walking. Other chapter/reading views pause simulation. There is no offline progress or device synchronization.
 
-`npm test` runs all four browser suites. `tests/training.cjs` checks the new 23 lessons and all 193 reachable assemblies, scenarios and explanations, lesson/scenario completion gates, finite input budgets, physical shelter entry, real walking at the first route checkpoint, remote/airborne rejection, all six allocation exercises, failed-save retry, reloads and pre-training/legacy imports. Tests use isolated browser storage and do not change the player's save.
+`npm test` includes `tests/training.cjs`, which checks the new 23 lessons and all 193 reachable assemblies, scenarios and explanations, lesson/scenario completion gates, finite input budgets, physical shelter entry, real walking at the first route checkpoint, remote/airborne rejection, all six allocation exercises, failed-save retry, reloads and pre-training/legacy imports. Tests use isolated browser storage and do not change the player's save.
+
+## Zombie defense
+
+Open **Homestead → Zombie defense**, or choose **Zombie defense** in the chapter journal. This adds a separate, playable fictional defense yard. Protect the blue supply beacon from low-poly walkers, runners and brutes while keeping your own health above zero. The existing historical readings and construction projects remain available; these original enemy-wave exercises accompany the six selected military chapters and do not reproduce the manual's real assault procedures.
+
+Read the three-section defense primer and pass its checks before the first mission. Each mission also requires reading its linked military chapter, and later missions require completing the preceding defense mission. Mission cards show those requirements. The primer saves partial reading progress. Defense completion is separate from a chapter's construction/commissioning record.
+
+| Mission | Linked chapter | Waves | Starting rounds | Repair kits / medkits |
+| --- | --- | --- | --- | --- |
+| Perimeter watch | Fortifications | 2 | 40 | 2 / 1 |
+| The broken signal | Attack of a Fortified Area | 2 | 48 | 2 / 1 |
+| Hold the supply yard | Defense of a Fortified Area | 3 | 60 | 3 / 1 |
+| Neighborhood relay | General: Combat in Built-Up Areas | 3 | 64 | 3 / 2 |
+| Recovery under pressure | Attack of a Built-Up Area | 3 | 72 | 3 / 2 |
+| The last beacon | Defense of a Built-Up Area | 3 | 88 | 4 / 2 |
+
+The defense carbine has an eight-round magazine and a separate reserve. Click directly on a zombie to aim and fire; a missed or obstructed shot still spends a round. Solid cover and standing barricades block movement and shots. Reloading transfers rounds from reserve after a 1.6-second game timer rather than creating ammunition. The game carbine and its mission ammunition are separate from the Ruger 10/22, .22 LR stocks and hit records in the original range.
+
+| Defense control | Action |
+| --- | --- |
+| W, A, S, D; mouse drag; scroll; Space | Walk, orbit, zoom and jump with the existing controls |
+| Left click | Aim at the clicked point and fire |
+| R | Reload the defense magazine |
+| E | Repair a nearby damaged barricade using a repair kit |
+| H | Use a medkit when injured |
+| Enter | Begin the first wave or continue after clearing a wave |
+| Escape | Open the defense pause/menu controls |
+
+Barricades lose condition under enemy attacks, change appearance and stop blocking the yard when destroyed. A repair kit restores up to 50 barricade condition; a medkit restores up to 40 game health. Repairs require a nearby damaged barricade and a clear rebuilding position. The beacon and player have separate health values; losing either ends the attempt. Waves must be cleared before the next wave starts. Victories record the completed mission and unlock the next one, with no construction-material reward. Mission supplies are finite and cannot be replenished through the original Tools restock control.
+
+The yard is temporary and does not damage or replace saved homestead construction. Building and changing tools are unavailable during an active defense run. The pause window, changing tabs or leaving the browser window pauses combat. **Leave arena and save** returns to the homestead; a saved unfinished run can be resumed later. Starting or retrying a mission replaces the saved defense attempt with that mission's fixed loadout. Reloading the page leaves combat paused until resumed. No enemy movement, attacks or offline rewards occur while the mode is inactive. The simulation uses simple collision, enemy steering and game-scale weapon effects rather than a physics engine or realistic ballistic model.
+
+Defense progress is stored under `earthshipV1.zombie` in the original `lifehq.v1` save and included in backups. Existing chapter, farm, task, habit, guide and range fields are preserved. Older backups start with no defense progress; importing a backup removes any arena and enemy objects left from the prior session.
+
+The fifth browser suite, `tests/zombie.cjs`, covers learning and sequential-mission gates, real mouse aiming, cover occlusion, all six missions through spawned waves and finite reloads, damage and defeat, repair and medkit budgets, saved-session controls, failed-save recovery, malformed imports and older-backup cleanup. It verifies that the original range ammunition and homestead resource balances remain separate.
 
 | Control | Action |
 | --- | --- |
