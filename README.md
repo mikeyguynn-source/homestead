@@ -2,9 +2,25 @@
 
 Open `index.html` in a desktop browser with WebGL and internet access. The app uses the existing Three.js CDN and needs no build step. Select **Homestead** to play.
 
+## Original book chapters
+
+Chapter reading now opens the complete original pages from the supplied books, including their illustrations. The short generated summaries remain optional review material. New unlocks require marking every original chapter page read and passing the three existing knowledge checks. Scroll to the bottom of each new page before marking it read; progress and the current page resume after reopening. Fit-width, 150% and 200% zoom are available and the zoom setting persists.
+
+All 53 chapter modules have audited full-chapter ranges: 140 pages from Earthship I, 242 from Earthship II, 254 from Backyard and its aquaponics supplement, 179 from Survival, and 53 from FM 31-50. The military edition's 11 change-sheet pages are also available as optional references. This is 868 chapter pages plus 11 change sheets. Volume I Finishes is correctly located at PDF pages 179-192. PDF page numbers may differ from printed folios.
+
+The published app serves original page images under source-library/books/ and the five complete supplied PDFs under source-library/pdfs/. Open complete PDF provides the full book for reference, search or printing. Source library also lists chapter quick links. The sources retain their original authors, illustrations and notices; the app does not label these works public-domain or rewrite their historical recommendations as current approval.
+
+Existing saved lessons and builds remain unlocked. On first opening this version, previously learned lessons are recorded as prior progress. New summary review alone cannot unlock construction. Backups retain reading acknowledgments and quiz progress. The reader records the user's confirmations, not evidence that comprehension has been measured.
+
+For offline device copies, Source library can import a generated per-book ZIP pack into IndexedDB. Packs contain original WebP page images and edition metadata, not executable code. They are optional when the hosted pages are reachable. Importing another edition, damaged data or an incomplete pack is rejected before replacing stored content. Game backups do not contain the book blobs; another browser/device needs online access or its own pack import. Removing an imported copy keeps reading progress. Offline pack archives are distributed separately rather than duplicated in this repository.
+
+The source books are Michael Reynolds' Earthship Volume 1 and Volume 2; Ron and Johanna Melchiore's The Self-Sufficient Backyard and included aquaponics supplement; and the supplied U.S. Army FM 21-76 and FM 31-50 editions. Full originals are reference material. The game's assembly, utility and defense rules remain simplified and separate from the original texts.
+
+The earlier walkthrough video's short reading pauses and the guide's approximately 69-minute summary-text estimate describe the earlier summary reader. They are not an estimate for studying all 868 original chapter pages.
+
 ## Earthship Volume I: build your first dwelling
 
-Open **Chapter journal** in Homestead. Start with **Design → Read chapter**, answer the three reading checks, then select **Place blueprint**. Use **Visit site** to reach the western construction yard. Stand outside the intended footprint, move the mouse over the yard, press **R** to rotate, and click a valid preview. **Escape** cancels placement without spending anything.
+Open **Chapter journal** in Homestead. Start with **Design → Read chapter**, read and mark all original pages, pass the three knowledge checks, then select **Place blueprint**. Use **Visit site** to reach the western construction yard. Stand outside the intended footprint, move the mouse over the yard, press **R** to rotate, and click a valid preview. **Escape** cancels placement without spending anything.
 
 Walk near an outlined component and **hold E or hold the left mouse button** to assemble it. A short hold, canceled click, missing resources, blocked location, or distant player never spends materials. Each completed component becomes solid and saves immediately. Once a chapter's assembly is complete, return to the journal and **Inspect assembly** to commission it and reveal the next project.
 
@@ -22,7 +38,7 @@ The seven selected chapters provide 21 original reading sections and 55 visible 
 
 Materials preparation precedes structural work in this game's dependency sequence. Upper courses require the lower course; beams and roofs require completed walls. The first project is one fixed-size, rotatable room with a greenhouse corridor. Volume II extends this dwelling with working systems and a separate vaulted pavilion; free-form additional-room expansions remain future work.
 
-Tasks and habits still earn the original tires and earth. In **Supplies / Material yard**, exchange earth for timber, glazing, hardware, and finish mix. Costs are explicit game units, not a real bill of materials. The source is the user's supplied *Earthship Volume 1: How to Build Your Own* by Michael Reynolds, chapters 3–9; the reader identifies the chapter. Lessons are original summaries, not full reproductions of the book.
+Tasks and habits still earn the original tires and earth. In **Supplies / Material yard**, exchange earth for timber, glazing, hardware, and finish mix. Costs are explicit game units, not a real bill of materials. The source is the user's supplied *Earthship Volume 1: How to Build Your Own* by Michael Reynolds, chapters 3–9; the reader identifies the chapter. The reader opens the complete original chapter pages and provides optional summaries for review. Previously completed lessons retain their unlocks; new lessons require the original-page reading acknowledgments and knowledge checks.
 
 The new construction state lives under `earthshipV1` within `lifehq.v1`; existing tasks, habits, rewards, original structures, guides, and tools retain their fields. Exports include the staged project. Importing a backup without `earthshipV1` starts the new project empty and removes its old meshes/collision. If saving a construction action fails, the material expenditure and new component are rolled back. Saves remain browser-local, so keep using the same file/origin or export a backup before moving.
 
@@ -30,9 +46,9 @@ This takes inspiration from the resource/unlock and visible assembly loop of *Me
 
 ## Browser regression checks
 
-With Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. Optionally set `LIFEHQ_TEST_BROWSER` to an installed Chrome/Chromium executable. `LIFEHQ_PLAYWRIGHT` and `LIFEHQ_THREE_FILE` can point to already-installed test dependencies. No dependencies are needed to play the game.
+With Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. Optionally set `LIFEHQ_TEST_BROWSER` to an installed Chrome/Chromium executable. `LIFEHQ_PLAYWRIGHT` and `LIFEHQ_THREE_FILE` can point to already-installed test dependencies. No dependencies are needed to play the game. The sixth suite, tests/sources.cjs, checks original-page reading, online/missing-book behavior, offline pack imports, page and quiz gates, persistence, failed saves and prior-save compatibility. Existing gameplay suites use a completed-source-reading fixture so their construction and production checks remain focused.
 
-The five suites use isolated browser contexts and cover the 193-component curriculum plus the six-mission defense campaign. The original Volume I suite checks its 55-component progression, lesson gates and resumed reading, placement bounds, distance and material checks, repeated actions, real E/mouse holds and cancellation, rotated sites, entrance collision/interior access, failed-storage rollback, reload persistence, and old-backup import. Screenshots are written to ignored `.test-output/`.
+The six suites use isolated browser contexts and cover the 193-component curriculum plus the six-mission defense campaign. The original Volume I suite checks its 55-component progression, lesson gates and resumed reading, placement bounds, distance and material checks, repeated actions, real E/mouse holds and cancellation, rotated sites, entrance collision/interior access, failed-storage rollback, reload persistence, and old-backup import. Screenshots are written to ignored `.test-output/`.
 
 ## Earthship Volume II: systems and components
 
@@ -53,7 +69,7 @@ Select **Chapter journal → Volume II** to access all twelve selected chapters.
 | 11. Can Domes and Vaults | Floor, supports, curved enclosure | An accessible vaulted pavilion |
 | 12. Landscaping | Drainage, berm, planting | Improved rain capture and an optional planting-care boost |
 
-Volume II requires the commissioned Volume I dwelling. Lighting requires solar; hot water and wastewater require domestic water; the bathroom requires water, treatment and hot water. The journal shows each dependency. Sources are original chapter summaries from the supplied *Earthship Volume 2: Systems and Components* by Michael Reynolds; each reading section shows its source chapter and PDF page range. Historical product, wiring, sanitation and structural details are not treated as current approved construction specifications.
+Volume II requires the commissioned Volume I dwelling. Lighting requires solar; hot water and wastewater require domestic water; the bathroom requires water, treatment and hot water. The journal shows each dependency. The reader presents complete original chapters from the supplied *Earthship Volume 2: Systems and Components* by Michael Reynolds, with chapter titles and PDF page ranges; summaries remain optional review material. Historical product, wiring, sanitation and structural details are not treated as current approved construction specifications.
 
 ### Operating the completed systems
 
@@ -71,7 +87,7 @@ The new utility state is stored in `earthshipV1.systems` inside the existing `li
 
 Open **Chapter journal → Backyard** for the ten selected chapters and the aquaponics supplement. These add 33 original reading sections, knowledge checks, commissioning inspections, and 33 staged components. Earthship I, Earthship II and Backyard together contain 30 curriculum modules and 124 construction components; the Survival and military-history branches below extend this progression.
 
-The lessons are grounded in the supplied *The Self-Sufficient Backyard* by Ron and Johanna Melchiore, with PDF page locators. The aquaponics lesson uses the supplement included in that uploaded PDF. The book itself is not distributed with the game. Lessons explain the source concepts; the production rates, generic seeds/animals, material quantities and progression timers are game abstractions.
+The lessons are grounded in the supplied *The Self-Sufficient Backyard* by Ron and Johanna Melchiore, with PDF page locators. The aquaponics lesson uses the supplement included in that uploaded PDF. The published source library includes the complete supplied PDF and the original pages for each selected chapter. Optional summaries explain the source concepts; the production rates, generic seeds/animals, material quantities and progression timers are game abstractions.
 
 | Selected chapter | Implemented project and operation |
 | --- | --- |
@@ -101,9 +117,9 @@ The Backyard suite, `tests/backyard.cjs`, verifies its 124 assemblies, chapter g
 
 ## Survival and military-history training
 
-Open **Homestead → Chapter journal → Survival** or **Military history**. These branches add the 17 selected FM 21-76 chapters and six selected FM 31-50 chapters: 69 original reading sections/checks, 69 staged components, 23 scenario decisions and commissioning inspections. The complete curriculum now contains **53 modules and 193 construction components**. Each reader section identifies its source chapter and uploaded PDF page range. The supplied books are not distributed with the game.
+Open **Homestead → Chapter journal → Survival** or **Military history**. These branches add the 17 selected FM 21-76 chapters and six selected FM 31-50 chapters: 69 optional summary sections/checks, 69 staged components, 23 scenario decisions and commissioning inspections. The complete curriculum now contains **53 modules and 193 construction components**. Each chapter reader identifies its source chapter and PDF page range, displays every original page, and offers optional summary review. The source library also provides the complete supplied PDFs.
 
-The progression is **read all three sections and pass their checks → satisfy prerequisites → assemble three components nearby → pass the scenario decision → inspect and commission**. Incorrect decisions show feedback and do not unlock the project or grant resources. Reading can resume at the saved section. The first survival kit requires the completed Volume I dwelling; the journal lists subsequent dependencies. Fixed outdoor training sites use the existing held-E/left-mouse assembly and simple collision system. Use **Visit project** to reach a clear working position.
+For new lessons, the progression is **read and acknowledge every original chapter page, then pass the three knowledge checks → satisfy prerequisites → assemble three components nearby → pass the scenario decision → inspect and commission**. Previously completed lessons retain their unlocks. Incorrect decisions show feedback and do not unlock the project or grant resources. Reading resumes at the saved original page. The first survival kit requires the completed Volume I dwelling; the journal lists subsequent dependencies. Fixed outdoor training sites use the existing held-E/left-mouse assembly and simple collision system. Use **Visit project** to reach a clear working position.
 
 | Selected FM 21-76 chapter | Project and practice |
 | --- | --- |
@@ -186,7 +202,7 @@ The yard is temporary and does not damage or replace saved homestead constructio
 
 Defense progress is stored under `earthshipV1.zombie` in the original `lifehq.v1` save and included in backups. Existing chapter, farm, task, habit, guide and range fields are preserved. Older backups start with no defense progress; importing a backup removes any arena and enemy objects left from the prior session.
 
-The fifth browser suite, `tests/zombie.cjs`, covers learning and sequential-mission gates, real mouse aiming, cover occlusion, all six missions through spawned waves and finite reloads, damage and defeat, repair and medkit budgets, saved-session controls, failed-save recovery, malformed imports and older-backup cleanup. It verifies that the original range ammunition and homestead resource balances remain separate.
+The defense browser suite, `tests/zombie.cjs`, covers learning and sequential-mission gates, real mouse aiming, cover occlusion, all six missions through spawned waves and finite reloads, damage and defeat, repair and medkit budgets, saved-session controls, failed-save recovery, malformed imports and older-backup cleanup. It verifies that the original range ammunition and homestead resource balances remain separate.
 
 | Control | Action |
 | --- | --- |
