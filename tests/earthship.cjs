@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.LIFEHQ_PLAYWRIGHT || 'playwright');
+const prepareSources=require('./source-fixture.cjs');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root,'.test-output');fs.mkdirSync(output,{recursive:true});
 const threeFile=process.env.LIFEHQ_THREE_FILE || require.resolve('three/build/three.min.js');
@@ -15,6 +16,7 @@ let browser;
   await page.route('https://docs.google.com/**',route=>route.abort());
   await page.goto(require('node:url').pathToFileURL(path.resolve(root,process.env.LIFEHQ_TEST_PAGE||'index.html')).href);
   await page.waitForFunction(()=>typeof esState==='function');
+  await prepareSources(page);
   const initial=await page.evaluate(()=>{
     S.tasks.push({id:'es-legacy',t:'Legacy preservation',col:'Inbox',done:false});
     S.walls.push({x:0,z:0,r:0});S.lessons.wall=1;S.res={...S.res,tires:1000,earth:1000};save();
@@ -130,7 +132,7 @@ let browser;
   console.log('PASS: reload keeps construction, tasks, original structures and old guide unlocks');
   await page.evaluate(()=>{
     const check=(ok,m)=>{if(!ok)throw Error(m)},old=Storage.prototype.setItem;
-    esRead('design');const d=document.querySelector('#es-journal');
+    scQuiz('design');const d=document.querySelector('#es-journal');
     const submit=()=>{d.querySelector('input[value="'+ES_LESSONS.find(l=>l.id==='design').sections[0].correct+'"]').checked=true;d.querySelector('form').requestSubmit()};
     const step=esState().lessons.design.step;Storage.prototype.setItem=()=>{throw Error('full')};submit();
     check(esState().lessons.design.step===step,'failed quiz save leaves progress unchanged');

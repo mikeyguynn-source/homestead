@@ -1,6 +1,7 @@
 /* Browser regressions for selected survival and historical military chapters. */
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.LIFEHQ_PLAYWRIGHT||'playwright');
+const prepareSources=require('./source-fixture.cjs');
 const root=path.resolve(__dirname,'..'),output=path.join(root,'.test-output');fs.mkdirSync(output,{recursive:true});
 const threeFile=process.env.LIFEHQ_THREE_FILE||require.resolve('three/build/three.min.js');
 let browser;
@@ -10,6 +11,7 @@ let browser;
  page.on('pageerror',e=>errors.push(e.message));await page.route('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',r=>r.fulfill({path:threeFile,contentType:'text/javascript'}));await page.route('https://docs.google.com/**',r=>r.abort());
  await page.goto(pathToFileURL(path.resolve(root,process.env.LIFEHQ_TEST_PAGE||'index.html')).href);
  await page.waitForFunction(()=>typeof HQ_SURVIVAL!=='undefined'&&typeof HQ_MILITARY!=='undefined'&&typeof trState==='function');
+ await prepareSources(page);
  const manifest=await page.evaluate(()=>{
   show('home');const lessons=[...HQ_SURVIVAL,...HQ_MILITARY],ids=lessons.map(l=>l.id),all=new Set(Object.keys(ES_JOBS)),visiting=new Set(),done=new Set();
   const visit=id=>{if(visiting.has(id))throw Error('Dependency cycle '+id);if(done.has(id))return;visiting.add(id);for(const dep of ES_JOBS[id].requires){if(!all.has(dep))throw Error('Missing prerequisite '+dep);visit(dep)}visiting.delete(id);done.add(id)};for(const id of all)visit(id);

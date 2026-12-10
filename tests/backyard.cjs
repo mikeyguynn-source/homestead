@@ -2,6 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.LIFEHQ_PLAYWRIGHT||'playwright');
+const prepareSources=require('./source-fixture.cjs');
 const root=path.resolve(__dirname,'..'),output=path.join(root,'.test-output');fs.mkdirSync(output,{recursive:true});
 const threeFile=process.env.LIFEHQ_THREE_FILE||require.resolve('three/build/three.min.js');
 let browser;
@@ -13,6 +14,7 @@ let browser;
  await page.route('https://docs.google.com/**',r=>r.abort());
  await page.goto(pathToFileURL(path.resolve(root,process.env.LIFEHQ_TEST_PAGE||'index.html')).href);
  await page.waitForFunction(()=>typeof HQ_BACKYARD!=='undefined'&&typeof byState==='function'&&typeof bySim==='function');
+ await prepareSources(page);
  const manifest=await page.evaluate(()=>{
   show('home');
   const ids=HQ_BACKYARD.map(l=>l.id),all=new Set(Object.keys(ES_JOBS).filter(id=>HQ_V1_IDS.includes(id)||HQ_VOLUME2.some(l=>l.id===id)||HQ_BACKYARD.some(l=>l.id===id))),visiting=new Set(),visited=new Set();

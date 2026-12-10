@@ -1,6 +1,7 @@
 /* Browser regressions for fictional zombie defense, isolated from the player's save. */
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.LIFEHQ_PLAYWRIGHT||'playwright');
+const prepareSources=require('./source-fixture.cjs');
 const root=path.resolve(__dirname,'..'),output=path.join(root,'.test-output');fs.mkdirSync(output,{recursive:true});
 const threeFile=process.env.LIFEHQ_THREE_FILE||require.resolve('three/build/three.min.js');
 let browser;
@@ -12,6 +13,7 @@ let browser;
  await page.route('https://docs.google.com/**',r=>r.abort());
  await page.goto(pathToFileURL(path.resolve(root,process.env.LIFEHQ_TEST_PAGE||'index.html')).href);
  await page.waitForFunction(()=>typeof zbState==='function'&&typeof ZB_MISSIONS!=='undefined');
+ await prepareSources(page);
  const manifest=await page.evaluate(()=>{show('home');return {missions:ZB_MISSIONS.map(m=>({id:m.id,chapterId:m.chapterId,ammo:m.ammo})),sections:ZB_PRIMER.sections.length,context:!!G.R.getContext(),lessons:ES_LESSONS.length,parts:ES_PARTS.length}});
  assert(manifest.context);assert.equal(manifest.missions.length,6);assert.equal(manifest.sections,3);assert.equal(new Set(manifest.missions.map(m=>m.id)).size,6);assert.equal(manifest.lessons,53);assert.equal(manifest.parts,193);
  console.log('PASS: six fictional-defense missions and learning primer preserve the existing 53-module curriculum');
