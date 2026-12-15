@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "articles": [
+    {
+      "date": "2026-12-15",
+      "domain": "Contemplative neuroscience",
+      "title": "You are not the voice in your head",
+      "source": "Bernstein et al. (2015), Perspectives on Psychological Science",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5103165/",
+      "kind": "Research review",
+      "body": [
+        "A thought can feel like a description of reality, an order, or the very person who is thinking it. But what if that sense of ownership is itself a mental process rather than an unchangeable fact? The psychology of decentering explores the ability to recognize thoughts and feelings as experiences rather than automatically identifying with their content.",
+        "Bernstein and colleagues proposed a model involving meta-awareness, disidentification from internal experience, and reduced reactivity to thought content. These capacities connect traditions of meditation with modern psychological approaches such as cognitive defusion. Their review offers a framework for studying the mechanisms; it does not establish that all contemplative claims are scientifically true or that decentering reliably cures distress.",
+        "The intriguing possibility is that some suffering reflects not just what consciousness contains, but how consciousness relates to its contents. That relationship may be trainable."
+      ],
+      "why": "This creates a bridge between rigorous clinical psychology and the contemplative project of loosening attachment to self. Change need not require the disappearance of every painful thought.",
+      "question": "What would change if we understood mental freedom less as controlling the mind and more as changing our relationship with it?"
+    },
+    {
+      "date": "2026-12-16",
+      "domain": "Existential psychology",
+      "title": "Meaning is not something the world owes us",
+      "source": "Meaning-in-Life: A Vital Salutogenic Resource for Health (2021), NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK585665/",
+      "kind": "Scholarly book chapter",
+      "body": [
+        "Existential psychology begins with a difficult proposition: mortality, uncertainty and loss cannot be engineered out of the human condition. Yet these facts do not logically entail that life lacks value. Viktor Frankl's logotherapy locates meaning in one's relationship with the world: creative contribution, encounters with beauty and others, and the stance taken toward unavoidable suffering.",
+        "Research reviewed in this chapter links a sense of meaning with better psychological and physical well-being across various contexts. Much of this evidence is observational, so it cannot prove that cultivating meaning causes every associated benefit. Nor does it imply that suffering is necessary or that people should be expected to find something valuable in trauma.",
+        "The deeper insight is that meaning can arise in relationship and action rather than depend on an abstract answer to why the universe exists. The absence of certainty need not imply the absence of something worth caring about."
+      ],
+      "why": "An anti-nihilist philosophy can acknowledge the world's pain without treating despair as the only intellectually defensible response.",
+      "question": "If meaning is something enacted through relationships and commitments, rather than a proposition to prove, what kind of life would make it visible?"
+    },
+    {
+      "date": "2026-12-17",
+      "domain": "Neuromodulation",
+      "title": "A window into the circuitry of suffering",
+      "source": "Noninvasive modulation of subcallosal cingulate and depression with focused ultrasonic waves (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11954670/",
+      "kind": "Randomized sham-controlled study",
+      "body": [
+        "The subcallosal cingulate has long been of interest in depression research. Deep-brain stimulation can investigate and influence circuits that are difficult to reach with conventional noninvasive methods. Focused ultrasound is an emerging alternative for experimentally targeting deep regions without implanting electrodes.",
+        "A small randomized, double-blind, sham-controlled study of people with treatment-resistant depression reported changes in subcallosal cingulate activity, mood and depressive symptoms after low-intensity focused ultrasound. These results make circuit-level intervention an important research direction, not an established replacement for psychotherapy or standard depression care. Larger independent trials and longer follow-up are needed.",
+        "The most interesting prospect is not simply that a machine could change mood. It is that better causal knowledge of brain circuits could eventually help us understand when biological interventions and psychological learning are complementary."
+      ],
+      "why": "A scientifically grounded future for mental health might combine targeted biological interventions with therapies that help people rebuild agency, relationships and meaning.",
+      "question": "What would a mental health system look like if it treated brain circuitry and lived human experience as complementary levels of explanation?"
+    },
+    {
+      "date": "2026-12-18",
+      "domain": "Mysticism & philosophy",
+      "title": "The radical possibility of letting go",
+      "source": "Stanford Encyclopedia of Philosophy — Buddha",
+      "url": "https://plato.stanford.edu/archives/fall2024/entries/buddha/",
+      "kind": "Peer-reviewed philosophy reference",
+      "body": [
+        "Early Buddhist philosophy does not begin by promising a world without loss. It begins by investigating why ordinary existence is experienced as unsatisfactory and how ignorance, craving and attachment sustain suffering. Its account of non-self challenges the tendency to treat changing physical and mental processes as a permanent, independent owner of experience.",
+        "The philosophical analysis is more demanding than a modern injunction to relax. It asks how identifying phenomena as belonging to an enduring self shapes perception and conduct. Interpretations of non-self differ across traditions, and the metaphysical questions cannot be settled by a brain scan or a psychological questionnaire.",
+        "This is a hopeful proposal in a specific sense: our habitual ways of relating to life are not necessarily inevitable. It does not require denying pain, injustice, responsibility or the practical usefulness of personal identity."
+      ],
+      "why": "A grounded encounter with mysticism can expand the scope of psychological inquiry without confusing spiritual claims with demonstrated neuroscience.",
+      "question": "Could loosening the need to possess experience make us more available to the world and to other people?"
+    },
+    {
+      "date": "2026-12-19",
+      "domain": "Solarpunk & ecological regeneration",
+      "title": "A forest can return",
+      "source": "Large-Scale Forest Restoration Accompanied by Biodiversity Recovery in Costa Rica's Redistributive Payment for Ecosystem Service Program (2026), Global Change Biology",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/gcb.70730",
+      "kind": "Ecological research",
+      "body": [
+        "An ecological future is often pictured as a choice between human prosperity and the survival of the natural world. Costa Rica's payment for ecosystem services program offers a different institutional experiment: compensate landholders for practices that maintain or recover forests and the benefits they provide.",
+        "A study of program sites on the Nicoya Peninsula documents ecological recovery, including biodiversity recovery, following decades of the national program. This is encouraging evidence that degraded landscapes need not remain degraded forever. The results are specific to the observed sites and should not be treated as proof that identical policies will succeed everywhere.",
+        "The important solarpunk lesson is that restoration is not only a technological problem. Incentives, governance, land tenure, community involvement and long-term ecological stewardship shape whether regeneration succeeds."
+      ],
+      "why": "A livable future can be built through practical institutions that make caring for ecosystems compatible with economic life, rather than depending on heroic individual sacrifice alone.",
+      "question": "How could a town organize its economy so that restoring its watershed, soil and biodiversity became a source of shared prosperity?"
+    },
+    {
+      "date": "2026-12-20",
+      "domain": "AI & humane futures",
+      "title": "Artificial intelligence as an early-warning system for Earth",
+      "source": "Lam et al. (2023), GraphCast: Learned Global Weather Forecasting, Science",
+      "url": "https://deepmind.google/research/publications/22598/",
+      "kind": "Peer-reviewed research",
+      "body": [
+        "One of the most tangible uses of artificial intelligence is not replacing human conversation or generating advertisements. It is helping humanity anticipate the physical world. GraphCast uses learned relationships in historical weather data to produce global forecasts.",
+        "In its published evaluation, the system outperformed a leading deterministic conventional forecast on most of the evaluated variable and forecast-time combinations. That result suggests machine learning can complement physics-based meteorology, potentially contributing to early warning and disaster preparedness. It does not mean AI eliminates uncertainty, replaces weather services, or guarantees accurate local forecasts.",
+        "Better forecasts matter only when people can act on them. Access to warnings, evacuation infrastructure, public trust and institutions determine whether prediction becomes protection. The humanistic opportunity is to direct new computational capacity toward shared needs rather than treating efficiency as an end in itself."
+      ],
+      "why": "AI can be assessed by the human capabilities it expands and the preventable suffering it helps reduce, not merely by whether it becomes more powerful.",
+      "question": "What would technological progress look like if our primary measure of success were the lives and capabilities it protects?"
+    },
+    {
+      "date": "2026-12-21",
+      "domain": "Evidence of human progress",
+      "title": "The quiet revolution of childhood survival",
+      "source": "Our World in Data — Child and Infant Mortality (UN IGME and historical datasets)",
+      "url": "https://ourworldindata.org/child-mortality",
+      "kind": "Data synthesis",
+      "body": [
+        "For much of recorded history, losing children was a common experience. Long-run estimates assembled by Our World in Data show a dramatic decline in the risk of dying before age five, across world regions. Improvements in sanitation, nutrition, vaccination, maternal care and access to treatment have helped transform childhood survival.",
+        "This progress is neither universal nor complete. Millions of children still die before their fifth birthday, and the burden is unequally distributed. Historical estimates are also less precise than modern surveillance. Acknowledging improvement is not a reason to ignore those who remain vulnerable.",
+        "What makes this achievement philosophically significant is that it represents collective human agency. Countless ordinary actions, scientific discoveries and institutional changes accumulated across generations. The future is not guaranteed to improve, but history contains evidence that organized care can change the conditions of human existence."
+      ],
+      "why": "Evidence of progress makes hope more than a mood. It establishes that some apparently permanent forms of suffering can be substantially reduced through shared effort.",
+      "question": "Which forms of suffering that we currently accept as inevitable might future generations regard as preventable?"
+    }
+  ]
+}
