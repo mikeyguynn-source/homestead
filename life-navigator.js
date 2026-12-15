@@ -77,12 +77,12 @@ function lnRender(){
  el.querySelectorAll('[data-ln-span]').forEach(b=>b.onclick=()=>{lnSpan=Number(b.dataset.lnSpan);lnRender();lnJump(lnAnchor)});
  el.querySelectorAll('[data-ln-add]').forEach(b=>b.onclick=()=>lnEdit({date:b.dataset.lnAdd}));
  el.querySelectorAll('[data-ln-jump]').forEach(b=>b.onclick=()=>lnJump(b.dataset.lnJump));
- el.querySelectorAll('[data-ln-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();const a=p.items.find(x=>x.id===b.dataset.lnEdit);if(a)lnEdit(a)});
+ el.querySelectorAll('[data-ln-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();const a=p.items.find(x=>x.id===b.dataset.lnEdit);if(a){const g=p.goals.find(x=>'goal-'+x.id===a.id);if(g)lnGoal(g);else lnEdit(a)}});
  el.querySelectorAll('[data-ln-track]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-ln-edit]'))return;const m=Math.min(LN_END-30,LN_START+Math.floor((e.clientY-b.getBoundingClientRect().top)/LN_SLOT)*30);lnEdit({date:b.dataset.lnTrack,start:lnTime(Math.max(LN_START,m)),end:lnTime(Math.max(LN_START,m)+30)})});
  el.querySelectorAll('[data-ln-gtd]').forEach(b=>b.onclick=()=>{const t=gtd.find(x=>x.id===b.dataset.lnGtd);if(t)lnEdit({date:today,title:t.t,category:'task',gtdId:t.id})});
  $('#ln-goal-add').onclick=()=>lnGoal({});
  el.querySelectorAll('[data-ln-goal-edit]').forEach(b=>b.onclick=()=>{const g=p.goals.find(x=>x.id===b.dataset.lnGoalEdit);if(g)lnGoal(g)});
- el.querySelectorAll('[data-ln-goal-check]').forEach(b=>b.onchange=()=>{const g=p.goals.find(x=>x.id===b.dataset.lnGoalCheck);if(g){g.done=b.checked;save();lnRender()}});
+ el.querySelectorAll('[data-ln-goal-check]').forEach(b=>b.onchange=()=>{const g=p.goals.find(x=>x.id===b.dataset.lnGoalCheck);if(g){g.done=b.checked;const marker=p.items.find(x=>x.id==='goal-'+g.id);if(marker)marker.done=g.done;save();lnRender()}});
  $('#ln-import').onclick=()=>$('#ln-file').click();
  $('#ln-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>10000000)throw Error('File exceeds 10 MB');const x=JSON.parse(await f.text());lnImport(x)}catch(err){alert('Import not applied: '+err.message)}};
  $('#ln-export').onclick=()=>lnDownload('life-navigator-backup-'+today+'.json',{version:1,type:'life-navigator-backup',items:p.items,goals:p.goals,imports:p.imports});
@@ -114,7 +114,7 @@ function lnImport(x){
   if(items.some(a=>!a)||new Set(items.map(a=>a.id)).size!==items.length)throw Error('Invalid or duplicate calendar items');
   const goals=x.goals.map(g=>{if(!g||typeof g.id!=='string'||typeof g.title!=='string'||!g.title.trim()||(g.date&&!lnValidDate(g.date)))throw Error('Invalid goal');return{id:g.id,title:g.title.slice(0,240),date:g.date||'',done:g.done===true}});
   if(!confirm('Restore this backup? This replaces only your Life Navigator items and goals in this browser.'))return;
-  p.items=items;p.goals=goals;p.imports={};save();lnRender();toast('Navigator backup restored');return;
+  p.items=items;p.goals=goals;p.imports={};for(const source of ['google','structured','canvas']){const m=x.imports?.[source];if(m&&lnValidDate(m.at))p.imports[source]={at:m.at,count:items.filter(a=>a.source===source).length}}save();lnRender();toast('Navigator backup restored');return;
  }
  if(x.type!=='life-navigator-snapshot'||!['google','structured','canvas'].includes(x.source)||!lnValidDate(x.from)||!lnValidDate(x.to)||x.from>x.to||!Array.isArray(x.items))throw Error('Expected a version 1 source snapshot with from/to dates');
  const items=x.items.map(a=>{if(!a||typeof a.id!=='string'||!a.id.trim())return null;const z=lnNormalize({...a,id:x.source+':'+a.id},x.source);return z&&z.date>=x.from&&z.date<=x.to?z:null});
