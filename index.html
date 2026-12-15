@@ -104,14 +104,36 @@ small,.mut{color:var(--mut)}
 .horizon-archive-item small,.horizon-archive-item span{display:block}
 .horizon-archive-item[aria-pressed="true"]{border-color:var(--acc)}
 
+
+/* Life Navigator */
+main:has(#navigator:not(.hide)){max-width:none;padding:14px clamp(10px,2.5vw,36px)}
+.ln-wrap{max-width:1800px;margin:auto;--ln-slot:24px}
+.ln-hero{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:clamp(18px,3vw,36px);border-radius:16px;background:linear-gradient(120deg,#243e46,#436a66);color:#fff;margin-bottom:16px}
+.ln-hero h1{font-size:clamp(26px,4vw,44px);line-height:1.12;margin:9px 0}.ln-hero p{margin:6px 0;font-size:16px}.ln-hero small{letter-spacing:.08em;font-size:11px;color:#e3eee8}
+.ln-hero-date{border-left:1px solid #ffffff55;padding-left:24px}.ln-hero-date strong,.ln-hero-date span{display:block}.ln-hero-date strong{font-size:24px}
+.ln-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ln-summary .card{padding:16px;min-width:0}.ln-summary h3{margin:0 0 10px}.ln-count{font-size:28px;color:var(--acc)}.ln-list{display:grid;gap:6px;margin:10px 0}.ln-muted{color:var(--mut);font-size:13px}.ln-upcoming{display:grid;grid-template-columns:82px 1fr;align-items:center;gap:6px}.ln-upcoming>small{font-size:11px;color:var(--mut)}
+.ln-goal,.ln-gtd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)}.ln-goal label,.ln-gtd span{flex:1;min-width:100px;overflow-wrap:anywhere}.ln-goal small{color:var(--mut)}
+.ln-integrations summary,.ln-wrap details summary{cursor:pointer;font-weight:650}.ln-connections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.ln-connections>div{padding:10px;border-radius:7px;border:1px solid var(--line)}.ln-connections small{display:block;color:var(--mut);margin-top:4px}
+.ln-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ln-actions a{text-decoration:none}.ln-wrap input:not([type=checkbox]),.ln-wrap select,.ln-dialog input:not([type=checkbox]),.ln-dialog select,.ln-dialog textarea{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font:inherit;min-width:0;max-width:100%}
+.ln-toolbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:4;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:14px 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 3px 10px #0000000a}.ln-toolbar label{display:flex;align-items:center;gap:5px;font-size:12px}.ln-range{font-size:12px;color:var(--mut);width:100%}
+.ln-legend{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:14px 3px}.ln-legend i{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:5px}
+.ln-day{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 18px;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 860px;scroll-margin-top:180px}.ln-today{border:2px solid var(--acc)}.ln-dayhead{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:8px}.ln-dayhead h2{font-size:clamp(19px,2.5vw,26px);margin:4px 0}.ln-dayhead small{font-size:10px;letter-spacing:.09em;color:var(--acc);font-weight:700}.ln-dayhead .btn{flex-shrink:0}
+.ln-allday{display:grid;grid-template-columns:90px 1fr;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:start}.ln-allday-label{color:var(--mut);font-size:11px;padding-top:5px}.ln-allday-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:5px;min-width:0}.ln-outside{padding:10px 12px;background:var(--bg);font-size:12px;display:grid;gap:5px}
+.ln-timeline{display:grid;grid-template-columns:90px 1fr;padding:0 12px;gap:0}.ln-hours{font-size:11px;color:var(--mut)}.ln-tick{height:var(--ln-slot);display:flex;align-items:flex-start;justify-content:flex-end;padding:1px 9px 0 0;font-variant-numeric:tabular-nums}.ln-hour{font-weight:700;color:var(--ink)}
+.ln-track{height:720px;position:relative;border-left:1px solid var(--line);cursor:crosshair;background:repeating-linear-gradient(to bottom,var(--line) 0,var(--line) 1px,transparent 1px,transparent 24px)}.ln-track:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,#88888822 0,#88888822 1px,transparent 1px,transparent 48px)}
+.ln-item{font:inherit;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:1px;border:1px solid var(--line);border-left:4px solid var(--ln-color);border-radius:5px;color:var(--ink);background:var(--card);padding:5px 8px;min-width:0;width:100%;cursor:pointer;overflow:hidden}.ln-item-title{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.ln-item small{font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.ln-block{position:absolute;z-index:1;background:color-mix(in srgb,var(--ln-color) 15%,var(--card));padding:2px 6px;display:block}.ln-block .ln-item-title,.ln-block small{display:block;line-height:1.25}.ln-block[style*="height:22px"] small{display:none}.ln-conflict{outline:1px dashed #c05252;outline-offset:-2px}.ln-done{opacity:.62}.ln-done .ln-item-title{text-decoration:line-through}.ln-end{border-top:1px solid var(--line);color:var(--mut);font-size:11px;padding:4px 14px 8px}
+.ln-dialog{width:min(540px,calc(100vw - 24px));max-height:90vh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto}.ln-dialog::backdrop{background:#0007}.ln-modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.ln-modal-head h2{margin:0}.ln-dialog form{display:grid;gap:12px}.ln-dialog label{display:grid;gap:4px;font-size:13px}.ln-dialog .ln-check{display:flex;align-items:center}.ln-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ln-dialog textarea{resize:vertical}
+@media(max-width:760px){.ln-summary,.ln-connections{grid-template-columns:1fr}.ln-hero-date{border:0;padding-left:0}.ln-toolbar{top:calc(env(safe-area-inset-top,0px) + 50px);gap:7px;padding:7px}.ln-toolbar .btn{padding:5px 8px;font-size:12px}.ln-day{scroll-margin-top:220px}.ln-timeline,.ln-allday{grid-template-columns:64px 1fr;padding-left:5px;padding-right:5px}.ln-allday-items{grid-template-columns:1fr}.ln-dayhead{padding:12px}.ln-tick{font-size:10px;padding-right:5px}}
+
 </style></head><body>
-<nav><b>Life HQ</b><button data-s="morning" class="on">Human Horizon</button><button data-s="dash">Dashboard</button><button data-s="habits">Habits</button><button data-s="home">Homestead</button><button data-s="gear">Equipment</button><button data-s="reflect">Daily Reflection</button><button data-s="prog">Progress</button></nav>
+<nav><b>Life HQ</b><button data-s="navigator" class="on">Life Navigator</button><button data-s="morning">Human Horizon</button><button data-s="dash">Dashboard</button><button data-s="habits">Habits</button><button data-s="home">Homestead</button><button data-s="gear">Equipment</button><button data-s="reflect">Daily Reflection</button><button data-s="prog">Progress</button></nav>
 <main>
-<section id="gear" class="hide"></section><section id="reflect" class="hide"></section><section id="morning"></section><section id="dash" class="hide"></section><section id="habits" class="hide"></section>
+<section id="gear" class="hide"></section><section id="reflect" class="hide"></section><section id="navigator"></section><section id="morning" class="hide"></section><section id="dash" class="hide"></section><section id="habits" class="hide"></section>
 <section id="home" class="hide"><div id="hs"><canvas id="cv" tabindex="0" aria-label="Third-person homestead"></canvas><div class="hud" id="hud"></div><div class="game-help"><strong id="hint"></strong><span>WASD Walk · Drag Orbit · Scroll Zoom · Space Jump · E Interact · B Build · R Rotate · Left click Place · Hold E Assemble</span></div></div></section>
 <section id="prog" class="hide"></section>
 </main><dialog id="build-guide" aria-labelledby="guide-title"></dialog><div id="toast"></div><div id="timer" class="hide"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="./life-navigator.js"></script>
 <script>
 const COLS=['Inbox','Next Actions','Scheduled','Projects','Waiting For','Someday/Maybe','Today'];
 const COST={wall:{tires:4,earth:6},cistern:{tires:2,earth:4},panel:{tires:1,earth:3},battery:{tires:2,earth:3},greenhouse:{tires:3,earth:8},greywater:{tires:2,earth:5},farm:{tires:1,earth:5},compost:{tires:1,earth:3},rainbarrel:{tires:1,earth:3}},K='lifehq.v1';
@@ -1079,11 +1101,11 @@ function reflect(){
 
 /* ---------- nav ---------- */
 function show(s){
-  if(s!=='home'&&G?.es){esCancel();$('#es-journal')?.close()}['morning','dash','habits','home','gear','reflect','prog'].forEach(x=>$('#'+x).classList.toggle('hide',x!==s));
+  if(s!=='home'&&G?.es){esCancel();$('#es-journal')?.close()}['navigator','morning','dash','habits','home','gear','reflect','prog'].forEach(x=>$('#'+x).classList.toggle('hide',x!==s));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
-  if(s==='reflect'){reflect();syncRefSheet()}if(s==='gear')gearPage();if(s==='morning')morning();if(s==='dash')dash();if(s==='habits')habits();if(s==='prog')prog();
+  if(s==='reflect'){reflect();syncRefSheet()}if(s==='gear')gearPage();if(s==='navigator')lnRender();if(s==='morning')morning();if(s==='dash')dash();if(s==='habits')habits();if(s==='prog')prog();
   if(s==='home'){if(!G)initGL();else{fit();hud()}$('#cv').focus({preventScroll:true})}else G?.keys.clear()}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.s));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(!b.classList.contains('on')){show(b.dataset.s);window.scrollTo(0,0)}});
 /* Original learning summaries grounded in the user's Earthship Volume 1 PDF.
    PDF page ranges refer to the supplied 236-page file, not printed folios.
    Gameplay quantities and completion checks are abstractions, not engineering approval. */
@@ -2527,5 +2549,5 @@ esOpen=function(tab){if(tab==='sources')return scLibrary();scInvalidate();scOldO
 esUpdatePanel=function(){scOldUpdate();const bar=$('#es-status .es-actions');if(bar){const b=document.createElement('button');b.className='btn';b.textContent='Source library';b.onclick=()=>scLibrary();bar.append(b)}};
 esInit=function(){scState();scOldInit();$('#es-journal').addEventListener('close',scInvalidate);esUpdatePanel()};
 
-show('morning');
+show('navigator');
 </script></body></html>
