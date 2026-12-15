@@ -3,9 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Life HQ</title>
 <style>
-:root{--bg:#f4ece0;--card:#fffaf2;--ink:#3b2f27;--mut:#8a7766;--acc:#c0623a;--ok:#6b8f55;--line:#e2d3bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1814;--card:#2a231d;--ink:#f0e4d4;--mut:#a89580;--acc:#e08a5c;--ok:#8fb577;--line:#41372d}}
-:root[data-theme="dark"]{--bg:#1d1814;--card:#2a231d;--ink:#f0e4d4;--mut:#a89580;--acc:#e08a5c;--ok:#8fb577;--line:#41372d}
+:root{--bg:#edf8ef;--card:#fffef8;--ink:#243f37;--mut:#527166;--acc:#147e70;--ok:#387a4c;--line:#c8e2d5;--mint:#d7f4e1;--aqua:#b7eee3;--sun:#fff0c5;--peach:#ffe3cc;--hero-ink:#214e40;--hero-muted:#3e6656;--hero-bg:linear-gradient(120deg,#e3f5bb 0%,#b7eee3 58%,#d4f6ed 100%);--shadow:0 4px 16px #285b4210;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 nav{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;overflow-x:auto}
 nav b{margin-right:auto;color:var(--acc);white-space:nowrap;align-self:center}
@@ -125,6 +123,63 @@ main:has(#navigator:not(.hide)){max-width:none;padding:14px clamp(10px,2.5vw,36p
 .ln-dialog{width:min(540px,calc(100vw - 24px));max-height:90vh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto}.ln-dialog::backdrop{background:#0007}.ln-modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.ln-modal-head h2{margin:0}.ln-dialog form{display:grid;gap:12px}.ln-dialog label{display:grid;gap:4px;font-size:13px}.ln-dialog .ln-check{display:flex;align-items:center}.ln-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ln-dialog textarea{resize:vertical}
 @media(max-width:760px){.ln-summary,.ln-connections{grid-template-columns:1fr}.ln-hero-date{border:0;padding-left:0}.ln-toolbar{top:calc(env(safe-area-inset-top,0px) + 50px);gap:7px;padding:7px}.ln-toolbar .btn{padding:5px 8px;font-size:12px}.ln-day{scroll-margin-top:220px}.ln-timeline,.ln-allday{grid-template-columns:64px 1fr;padding-left:5px;padding-right:5px}.ln-allday-items{grid-template-columns:1fr}.ln-dayhead{padding:12px}.ln-tick{font-size:10px;padding-right:5px}}
 
+
+/* Spring & aquamarine — shared palette across every HQ section */
+html,body{background:var(--bg)}
+body{accent-color:var(--acc)}
+nav{background:linear-gradient(100deg,#f4fbe6,#d9f5ed);border-color:#baded0;box-shadow:0 2px 12px #285b4210}
+nav b{color:#226754;font-weight:750}
+nav button,.btn{border-color:var(--line);background:var(--card)}
+nav button.on,.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+nav button:not(.on):hover,.btn:not(.pri):hover{background:#e0f6ec;border-color:#92ccbb}
+.btn.pri:hover,nav button.on:hover{background:#11685d}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #178e7b;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+a{color:var(--acc)}
+.card,.col,.ln-day{box-shadow:var(--shadow)}
+.card,.col{border-radius:12px}
+.card h2,.card h3,.es-head h2,.ln-dayhead h2{color:var(--ink)}
+.task{background:#edf9ef}.task.done{background:#e2f4e8}
+.col h4{color:#426b58}.res div,.es-stock,.hq-values>div{background:#e2f5ea}
+.learn-hero,.horizon-hero,.ln-hero{background:var(--hero-bg);color:var(--hero-ink);border:1px solid #aedccc;box-shadow:var(--shadow)}
+.learn-hero small,.horizon-hero small,.ln-hero small{color:var(--hero-muted)}
+.ln-hero-date{border-color:#397e6550}
+.ln-summary>.card:nth-child(1){background:linear-gradient(145deg,#fffef8,#e3f7de)}
+.ln-summary>.card:nth-child(2){background:linear-gradient(145deg,#fffef8,#fff2d5)}
+.ln-summary>.card:nth-child(3){background:linear-gradient(145deg,#fffef8,#dcf6ef)}
+.ln-toolbar{background:#e3f6e9;border-color:#b9dfcc;box-shadow:0 3px 12px #285b4215}
+.ln-dayhead{background:linear-gradient(100deg,#eff9e8,#e0f6ee)}
+.ln-today{border-color:#289b82}.ln-today .ln-dayhead{background:linear-gradient(105deg,#d8f4bc,#b7eee3)}
+.ln-allday{background:#f4fbf1}
+.ln-outside{background:#fff3d8}
+.ln-track{background:repeating-linear-gradient(to bottom,#d5e9df 0,#d5e9df 1px,transparent 1px,transparent 24px)}
+.ln-track:after{background:repeating-linear-gradient(to bottom,#88ad9a33 0,#88ad9a33 1px,transparent 1px,transparent 48px)}
+.ln-item:not(.ln-block){background:color-mix(in srgb,var(--ln-color) 7%,var(--card))}
+.ln-block{background:color-mix(in srgb,var(--ln-color) 17%,var(--card))}
+.ln-connections>div{background:#e5f7ef}
+.learn-status{background:#e3f5e5}
+.horizon-callout{background:#dff5e0;border-color:#4c976a}
+.horizon-question{background:#d9f4ef;border-color:#168875}
+.horizon-note{background:#fff1d4}
+.gear-visual{background:linear-gradient(135deg,#dff4bf,#b9ebe2)}
+.gear-item{background:#fbfff4}
+.ref-field input,.ref-field textarea{border-color:var(--line);background:#f2faf0}
+.ref-tooltip{background:#e0f5e9}
+#build-guide,#es-journal,.ln-dialog{border-color:#acd6c4;box-shadow:0 12px 42px #214c4030}
+#build-guide::backdrop,#es-journal::backdrop,.ln-dialog::backdrop{background:#244f4777}
+#timer{background:#244f4777}
+#timer div{color:var(--ink);background:var(--card)}
+.es-cards article{background:#eaf8ed}
+#sc-page-scroll{background:#dfeee5}
+#es-status,#es-work,#zb-hud,.game-help>*{background:#effcf0ef;color:#23493d;border:1px solid #9ccdbb;box-shadow:0 4px 20px #1c49332b}
+#es-status .es-eyebrow,#zb-hud .es-eyebrow{color:#167b68}
+#hq-live,#zb-hud small{color:#426b58}
+#es-status .btn,#zb-hud .btn{background:#d6f2e6;border-color:#a5cdbb;color:#245446}
+#es-status .btn.pri,#zb-hud .btn.pri{background:var(--acc);color:white;border-color:var(--acc)}
+.zb-meters progress{accent-color:#4c976a}
+#zb-reticle{color:#f7ffdf;text-shadow:0 1px 4px #254b3e}
+#toast{background:#287c58;color:white}
+
 </style></head><body>
 <nav><b>Life HQ</b><button data-s="navigator" class="on">Life Navigator</button><button data-s="morning">Human Horizon</button><button data-s="dash">Dashboard</button><button data-s="habits">Habits</button><button data-s="home">Homestead</button><button data-s="gear">Equipment</button><button data-s="reflect">Daily Reflection</button><button data-s="prog">Progress</button></nav>
 <main>
@@ -137,7 +192,7 @@ main:has(#navigator:not(.hide)){max-width:none;padding:14px clamp(10px,2.5vw,36p
 <script>
 const COLS=['Inbox','Next Actions','Scheduled','Projects','Waiting For','Someday/Maybe','Today'];
 const COST={wall:{tires:4,earth:6},cistern:{tires:2,earth:4},panel:{tires:1,earth:3},battery:{tires:2,earth:3},greenhouse:{tires:3,earth:8},greywater:{tires:2,earth:5},farm:{tires:1,earth:5},compost:{tires:1,earth:3},rainbarrel:{tires:1,earth:3}},K='lifehq.v1';
-const COLORS=['#c0623a','#6b8f55','#4f7ea8','#b58a2a'];
+const COLORS=['#289b87','#74ad55','#46a1c0','#e2ae53'];
 let S;
 function fresh(){return{v:1,tasks:[],habits:[{id:'h1',name:'Meditate',color:COLORS[0]},{id:'h2',name:'Exercise',color:COLORS[1]},{id:'h3',name:'Study',color:COLORS[2]}],log:{},res:{tires:0,earth:0},walls:[],lessons:{},sim:{water:0,power:0},hist:[],odds:[70,20,8,2],month:new Date().toISOString().slice(0,7)}}
 function load(){try{const j=localStorage.getItem(K);S=j?Object.assign(fresh(),JSON.parse(j)):fresh()}catch(e){S=fresh()}}
@@ -1072,7 +1127,7 @@ async function syncRefSheet(force=false){if(!force&&Date.now()-refLastFetch<1200
 function refMerged(){const map=new Map(refRemote.map(r=>[r.date,r]));for(const r of reflectionData())map.set(r.date,{...map.get(r.date),...r});return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date))}
 
 /* ---------- Daily Reflection ---------- */
-const REF_DOMAINS=[['emotional','Emotional','#dc7868'],['mental','Mental','#538cba'],['physical','Physical','#61a279'],['spiritual','Spiritual','#aa82c4']];
+const REF_DOMAINS=[['emotional','Emotional','#c96c61'],['mental','Mental','#258eae'],['physical','Physical','#529b5d'],['spiritual','Spiritual','#9b76b5']];
 const REF_SHEET='https://docs.google.com/spreadsheets/d/1HxQRl6cWPYjb50flMfWpo2zrGfP8OQVt0VL-27tAbRA/edit';
 function reflectionData(){if(!Array.isArray(S.reflections))S.reflections=[];return S.reflections}
 function refToday(){return localDay()}
