@@ -68,7 +68,7 @@ function lnRender(){
  const todayItems=all.filter(a=>a.date===today&&!a.done);
  const gtd=(S.tasks||[]).filter(t=>!t.done&&t.col==='Today');
  const imported=['google','structured','canvas'].map(source=>{const x=p.imports[source];return '<div><b>'+esc(source==='google'?'Google Calendar':source==='structured'?'Structured':'Canvas')+'</b><small>'+esc(x?'Snapshot imported '+x.at+' · '+x.count+' items':'Not imported — no live sync')+'</small></div>'}).join('');
- el.innerHTML='<div class="ln-wrap"><div class="ln-hero"><div><small>HUMAN FLOURISHING HQ · PLAN AHEAD</small><h1>Life Navigator</h1><p>One continuous calendar. See today, tomorrow, and the year ahead.</p></div><div class="ln-hero-date"><strong>'+esc(lnParse(today).toLocaleDateString(undefined,{weekday:'long'}))+'</strong><span>'+esc(lnParse(today).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}))+'</span></div></div><div class="ln-summary"><section class="card"><h3>Today</h3><strong class="ln-count">'+todayItems.length+'</strong> open calendar items<div class="ln-list">'+(todayItems.slice(0,5).map(a=>lnItem(a,lnOverlap(todayItems))).join('')||'<p class="ln-muted">No calendar items yet.</p>')+'</div><button class="btn" data-ln-jump="'+today+'">Jump to today</button></section><section class="card"><h3>Upcoming deadlines & priorities</h3><div class="ln-list">'+(upcoming.map(a=>'<div class="ln-upcoming"><small>'+esc(a.date)+'</small>'+lnItem(a,new Set())+'</div>').join('')||'<p class="ln-muted">No upcoming deadlines or priorities entered.</p>')+'</div>'+(overdue.length?'<h4>Overdue</h4>'+overdue.map(a=>'<div class="ln-upcoming"><small>'+esc(a.date)+'</small>'+lnItem(a,new Set())+'</div>').join(''):'')+'</section><section class="card"><h3>Long-term goals</h3><div class="ln-list">'+(p.goals.length?p.goals.map(g=>'<div class="ln-goal"><label><input type="checkbox" data-ln-goal-check="'+esc(g.id)+'" '+(g.done?'checked':'')+'> '+esc(g.title)+'</label><small>'+esc(g.date||'No target date')+'</small><button class="btn" data-ln-goal-edit="'+esc(g.id)+'">Edit</button></div>').join(''):'<p class="ln-muted">Add a goal and optional target date.</p>')+'</div><button class="btn" id="ln-goal-add">+ Goal</button></section></div><details class="card ln-integrations"><summary>Calendar connections & private imports</summary><p>Calendar entries are stored in this browser. No personal events are written to the public GitHub repository. Imported snapshots are not live or two-way sync.</p><div class="ln-connections">'+imported+'</div><div class="ln-actions"><button class="btn" id="ln-import">Import private JSON snapshot</button><button class="btn" id="ln-export">Download local backup</button><button class="btn" id="ln-template">Download import template</button><a class="btn" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">Open Google Calendar ↗</a></div><small>Ask ChatGPT for a Life Navigator JSON snapshot from connected calendars/Structured, then import it here. Refresh replaces only the selected source and date range; local plans stay intact. Canvas is not connected.</small><input type="file" id="ln-file" accept=".json,application/json" hidden></details>'+(gtd.length?'<details class="card"><summary>Today’s GTD tasks · '+gtd.length+'</summary><p class="ln-muted">Schedule a time block for a task without moving or completing the original GTD card.</p>'+gtd.map(t=>'<div class="ln-gtd"><span>'+esc(t.t)+'</span><button class="btn" data-ln-gtd="'+esc(t.id)+'">Time block</button></div>').join('')+'</details>':'')+'<div class="ln-toolbar"><div class="ln-actions"><button class="btn" id="ln-prev" aria-label="Previous period">‹</button><button class="btn" id="ln-today">Today</button><button class="btn" id="ln-next" aria-label="Next period">›</button>'+[[1,'Day'],[7,'Week'],[30,'Month'],[90,'90 days'],[365,'Year']].map(([n,l])=>'<button class="btn '+(lnSpan===n?'pri':'')+'" data-ln-span="'+n+'" aria-pressed="'+(lnSpan===n)+'">'+l+'</button>').join('')+'</div><div class="ln-actions"><label>Jump to <input type="date" id="ln-jump" value="'+lnAnchor+'"></label><label>Show <select id="ln-filter"><option value="all">All categories</option>'+Object.entries(LN_CATEGORIES).map(([k,v])=>'<option value="'+k+'" '+(lnFilter===k?'selected':'')+'>'+esc(v.label)+'</option>').join('')+'</select></label><button class="btn pri" data-ln-add="'+today+'">+ New item</button></div><div class="ln-range">'+esc(lnAnchor)+' → '+esc(end)+' · '+days.length+' days · '+esc(Intl.DateTimeFormat().resolvedOptions().timeZone||'Local time')+'</div></div><div class="ln-legend">'+Object.entries(LN_CATEGORIES).map(([k,v])=>'<span><i style="background:'+v.color+'"></i>'+esc(v.label)+'</span>').join('')+'</div><div class="ln-days">'+days.map(d=>lnDay(d,byDate.get(d)||[],today)).join('')+'</div></div><dialog id="ln-dialog" class="ln-dialog"></dialog>';
+ el.innerHTML='<div class="ln-wrap"><div class="ln-hero"><div><small>HUMAN FLOURISHING HQ · PLAN AHEAD</small><h1>Life Navigator</h1><p>One continuous calendar. See today, tomorrow, and the year ahead.</p></div><div class="ln-hero-date"><strong>'+esc(lnParse(today).toLocaleDateString(undefined,{weekday:'long'}))+'</strong><span>'+esc(lnParse(today).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}))+'</span></div></div><div class="ln-summary"><section class="card"><h3>Today</h3><strong class="ln-count">'+todayItems.length+'</strong> open calendar items<div class="ln-list">'+(todayItems.slice(0,5).map(a=>lnItem(a,lnOverlap(todayItems))).join('')||'<p class="ln-muted">No calendar items yet.</p>')+'</div><button class="btn" data-ln-jump="'+today+'">Jump to today</button></section><section class="card"><h3>Upcoming deadlines & priorities</h3><div class="ln-list">'+(upcoming.map(a=>'<div class="ln-upcoming"><small>'+esc(a.date)+'</small>'+lnItem(a,new Set())+'</div>').join('')||'<p class="ln-muted">No upcoming deadlines or priorities entered.</p>')+'</div>'+(overdue.length?'<h4>Overdue</h4>'+overdue.map(a=>'<div class="ln-upcoming"><small>'+esc(a.date)+'</small>'+lnItem(a,new Set())+'</div>').join(''):'')+'</section><section class="card"><h3>Long-term goals</h3><div class="ln-list">'+(p.goals.length?p.goals.map(g=>'<div class="ln-goal"><label><input type="checkbox" data-ln-goal-check="'+esc(g.id)+'" '+(g.done?'checked':'')+'> '+esc(g.title)+'</label><small>'+esc(g.date||'No target date')+'</small><button class="btn" data-ln-goal-edit="'+esc(g.id)+'">Edit</button></div>').join(''):'<p class="ln-muted">Add a goal and optional target date.</p>')+'</div><button class="btn" id="ln-goal-add">+ Goal</button></section></div><details class="card ln-integrations"><summary>Calendar connections & private imports</summary><p>Calendar entries are stored in this browser. No personal events are written to the public GitHub repository. Imported snapshots are not live or two-way sync.</p><div class="ln-connections">'+imported+'</div><div class="ln-actions"><button class="btn" id="ln-import">Import private JSON snapshot</button><button class="btn" id="ln-export">Download local backup</button><button class="btn" id="ln-template">Download import template</button><a class="btn" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">Open Google Calendar ↗</a></div><small>Ask ChatGPT for a Life Navigator JSON snapshot from connected calendars/Structured, then import it here. Refresh replaces only the selected source and date range; local plans stay intact. Canvas supports private .ics imports below.</small><input type="file" id="ln-file" accept=".json,application/json" hidden><div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><h3>Canvas calendar feed</h3><p class="ln-muted">Paste the private Canvas calendar link to attempt a direct refresh. If Canvas blocks browser access, download the .ics file from Canvas and import it here. Your feed address is not saved or sent to a proxy.</p><label for="ln-canvas-url">Private calendar feed URL</label><div class="ln-actions"><input id="ln-canvas-url" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Canvas calendar feed link" style="flex:1;min-width:180px"><button class="btn" id="ln-canvas-fetch">Refresh from Canvas</button><button class="btn" id="ln-canvas-import">Import Canvas .ics file</button></div><p id="ln-canvas-status" role="status" class="ln-muted"></p><input id="ln-canvas-file" type="file" accept=".ics,text/calendar" hidden><small>Imports replace Canvas entries in the covered date range, not your local plans, Google Calendar or Structured tasks. Read-only; no changes are sent to Canvas.</small></div></details>'+(gtd.length?'<details class="card"><summary>Today’s GTD tasks · '+gtd.length+'</summary><p class="ln-muted">Schedule a time block for a task without moving or completing the original GTD card.</p>'+gtd.map(t=>'<div class="ln-gtd"><span>'+esc(t.t)+'</span><button class="btn" data-ln-gtd="'+esc(t.id)+'">Time block</button></div>').join('')+'</details>':'')+'<div class="ln-toolbar"><div class="ln-actions"><button class="btn" id="ln-prev" aria-label="Previous period">‹</button><button class="btn" id="ln-today">Today</button><button class="btn" id="ln-next" aria-label="Next period">›</button>'+[[1,'Day'],[7,'Week'],[30,'Month'],[90,'90 days'],[365,'Year']].map(([n,l])=>'<button class="btn '+(lnSpan===n?'pri':'')+'" data-ln-span="'+n+'" aria-pressed="'+(lnSpan===n)+'">'+l+'</button>').join('')+'</div><div class="ln-actions"><label>Jump to <input type="date" id="ln-jump" value="'+lnAnchor+'"></label><label>Show <select id="ln-filter"><option value="all">All categories</option>'+Object.entries(LN_CATEGORIES).map(([k,v])=>'<option value="'+k+'" '+(lnFilter===k?'selected':'')+'>'+esc(v.label)+'</option>').join('')+'</select></label><button class="btn pri" data-ln-add="'+today+'">+ New item</button></div><div class="ln-range">'+esc(lnAnchor)+' → '+esc(end)+' · '+days.length+' days · '+esc(Intl.DateTimeFormat().resolvedOptions().timeZone||'Local time')+'</div></div><div class="ln-legend">'+Object.entries(LN_CATEGORIES).map(([k,v])=>'<span><i style="background:'+v.color+'"></i>'+esc(v.label)+'</span>').join('')+'</div><div class="ln-days">'+days.map(d=>lnDay(d,byDate.get(d)||[],today)).join('')+'</div></div><dialog id="ln-dialog" class="ln-dialog"></dialog>';
  $('#ln-prev').onclick=()=>{lnAnchor=lnAdd(lnAnchor,-lnSpan);lnRender();lnJump(lnAnchor)};
  $('#ln-next').onclick=()=>{lnAnchor=lnAdd(lnAnchor,lnSpan);lnRender();lnJump(lnAnchor)};
  $('#ln-today').onclick=()=>{lnAnchor=today;lnRender();lnJump(today)};
@@ -84,6 +84,7 @@ function lnRender(){
  el.querySelectorAll('[data-ln-goal-edit]').forEach(b=>b.onclick=()=>{const g=p.goals.find(x=>x.id===b.dataset.lnGoalEdit);if(g)lnGoal(g)});
  el.querySelectorAll('[data-ln-goal-check]').forEach(b=>b.onchange=()=>{const g=p.goals.find(x=>x.id===b.dataset.lnGoalCheck);if(g){g.done=b.checked;const marker=p.items.find(x=>x.id==='goal-'+g.id);if(marker)marker.done=g.done;save();lnRender()}});
  $('#ln-import').onclick=()=>$('#ln-file').click();
+ lnBindCanvas();
  $('#ln-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>10000000)throw Error('File exceeds 10 MB');const x=JSON.parse(await f.text());lnImport(x)}catch(err){alert('Import not applied: '+err.message)}};
  $('#ln-export').onclick=()=>lnDownload('life-navigator-backup-'+today+'.json',{version:1,type:'life-navigator-backup',items:p.items,goals:p.goals,imports:p.imports});
  $('#ln-template').onclick=()=>lnDownload('life-navigator-import-template.json',{version:1,type:'life-navigator-snapshot',source:'google',from:today,to:lnAdd(today,364),items:[]});
@@ -122,4 +123,96 @@ function lnImport(x){
  if(!confirm('Import '+items.length+' '+x.source+' entries for '+x.from+' through '+x.to+'? This replaces that source’s previous snapshot items within this date range only.'))return;
  const retained=p.items.filter(a=>a.source!==x.source||a.date<x.from||a.date>x.to),ids=new Set(retained.map(a=>a.id));if(items.some(a=>ids.has(a.id)))throw Error('Snapshot ID conflicts with an entry outside the selected date range');
  p.items=[...retained,...items];p.imports[x.source]={at:lnToday(),count:p.items.filter(a=>a.source===x.source).length};save();lnRender();toast('Private snapshot imported');
+}
+
+/* Canvas iCalendar: private browser import; no token or event content in source code. */
+function lnIcsText(v){return v.replace(/\\([nN,;\\])/g,(_,c)=>c.toLowerCase()==='n'?'\n':c)}
+function lnIcsProp(line){
+ const i=line.indexOf(':');if(i<1)return null;
+ const [name,...params]=line.slice(0,i).split(';'),p={};
+ for(const x of params){const k=x.indexOf('=');if(k>0)p[x.slice(0,k).toUpperCase()]=x.slice(k+1).replace(/^"|"$/g,'')}
+ return{name:name.toUpperCase(),params:p,value:line.slice(i+1)};
+}
+function lnIcsLocal(prop){
+ const v=prop.value,m=v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+ if(!m)throw Error('Unsupported calendar date format');
+ const [,y,mo,day,h,mi,sec,z]=m,d=y+'-'+mo+'-'+day;
+ if(!lnValidDate(d))throw Error('Invalid calendar date');
+ if(h===undefined)return{date:d,minute:null,stamp:null};
+ if(+h>23||+mi>59||+(sec||0)>59)throw Error('Invalid calendar time');
+ let dt;
+ const tz=prop.params.TZID;
+ if(z)dt=new Date(Date.UTC(+y,+mo-1,+day,+h,+mi,+(sec||0)));
+ else if(tz){
+  const intended=Date.UTC(+y,+mo-1,+day,+h,+mi,+(sec||0));
+  let epoch=intended;
+  const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  for(let i=0;i<4;i++){
+   const parts=Object.fromEntries(fmt.formatToParts(new Date(epoch)).filter(x=>x.type!=='literal').map(x=>[x.type,+x.value]));
+   const represented=Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute,parts.second);
+   const delta=intended-represented;if(!delta)break;epoch+=delta;
+  }
+  dt=new Date(epoch);
+ }else dt=new Date(+y,+mo-1,+day,+h,+mi,+(sec||0));
+ if(!Number.isFinite(dt.getTime()))throw Error('Invalid calendar timestamp');
+ return{date:lnDate(dt),minute:dt.getHours()*60+dt.getMinutes(),stamp:dt.getTime()};
+}
+function lnIcsSnapshot(raw,today=lnToday()){
+ if(typeof raw!=='string'||raw.length>10000000)throw Error('Invalid or oversized calendar file');
+ const lines=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\r/g,'\n').replace(/\n[ \t]/g,'').split('\n');
+ if(!lines.some(l=>l.trim()==='BEGIN:VCALENDAR')||!lines.some(l=>l.trim()==='END:VCALENDAR'))throw Error('Expected a complete iCalendar (.ics) feed');
+ let events=[],current=null,nested=0;
+ for(const line of lines){
+  if(line==='BEGIN:VEVENT'){if(current)throw Error('Malformed calendar event');current={};nested=0;continue}
+  if(line==='END:VEVENT'){if(!current||nested)throw Error('Malformed calendar event');events.push(current);current=null;continue}
+  if(!current)continue;
+  if(line.startsWith('BEGIN:')){nested++;continue}
+  if(line.startsWith('END:')){nested--;continue}
+  if(nested)continue;
+  const p=lnIcsProp(line);if(p)current[p.name]=p;
+ }
+ if(current)throw Error('Incomplete calendar event');
+ const from=lnAdd(today,-30),to=lnAdd(today,366),items=[],seen=new Map();
+ for(const e of events){
+  if(e.STATUS?.value.toUpperCase()==='CANCELLED')continue;
+  if(e.RRULE||e.RDATE||e.RECURRENCEID||e['RECURRENCE-ID'])throw Error('This feed contains recurrence rules or exceptions not yet supported; no entries were replaced');
+  if(!e.UID?.value||!e.DTSTART||!e.SUMMARY?.value)throw Error('An event is missing its identifier, date or title; no entries were replaced');
+  const start=lnIcsLocal(e.DTSTART),end=e.DTEND?lnIcsLocal(e.DTEND):null;
+  if(end&&((start.minute===null)!==(end.minute===null)||(start.minute===null?end.date<start.date:end.stamp<start.stamp)))throw Error('Invalid calendar event duration');
+  const title=lnIcsText(e.SUMMARY.value).trim();
+  if(!title)throw Error('An event has no title');
+  const notes=lnIcsText(e.DESCRIPTION?.value||'').slice(0,2000);
+  const category='school',id=e.UID.value;
+  const last=start.minute===null&&end&&end.date>start.date?lnAdd(end.date,-1):end?.date||start.date;
+  if(last<from||start.date>to)continue;
+  const first=start.date<from?from:start.date,final=last>to?to:last;
+  for(let d=first;d<=final;d=lnAdd(d,1)){
+   if(start.minute!==null&&end&&d===end.date&&d!==start.date&&end.minute===0)continue;
+   let st='',en='';
+   if(start.minute!==null){const sm=d===start.date?start.minute:0;st=lnTime(sm);const em=end?(d===end.date?end.minute:1439):null;if(em!==null&&em>sm)en=lnTime(em);}
+   const item={id:id+'@'+d,date:d,title,start:st,end:en,category,priority:'normal',notes};
+   // Canvas may repeat a UID; keep its highest SEQUENCE (or latest copy on tie).
+   const seq=Number(e.SEQUENCE?.value||0),key=item.id,prev=seen.get(key);
+   if(!prev||seq>=prev.seq)seen.set(key,{seq,item});
+  }
+ }
+ for(const {item} of seen.values())items.push(item);
+ return{version:1,type:'life-navigator-snapshot',source:'canvas',from,to,items};
+}
+function lnBindCanvas(){
+ const field=$('#ln-canvas-url'),status=$('#ln-canvas-status'),button=$('#ln-canvas-fetch'),file=$('#ln-canvas-file');
+ function report(s){status.textContent=s}
+ function apply(raw){const x=lnIcsSnapshot(raw);if(!x.items.length){if(!confirm('No Canvas events were found in the supported date range. Continue to review an empty snapshot?'))return}lnImport(x)}
+ $('#ln-canvas-import').onclick=()=>file.click();
+ file.onchange=async()=>{const f=file.files[0];if(!f)return;try{if(f.size>10000000)throw Error('File exceeds 10 MB');apply(await f.text())}catch(e){report('Import not applied: '+e.message)}finally{file.value=''}};
+ button.onclick=async()=>{
+  let url;try{url=new URL(field.value.trim());if(url.protocol!=='https:'||url.hostname!=='tcsedsystem.instructure.com'||url.username||url.password||url.port||!/^\/feeds\/calendars\/[^/]+\.ics$/.test(url.pathname)||url.search||url.hash)throw Error()}catch(e){report('Enter the private HTTPS calendar feed from your school’s Canvas account.');return}
+  field.value='';button.disabled=true;report('Requesting your private calendar directly from Canvas…');
+  try{
+   const response=await fetch(url.href,{mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
+   if(!response.ok)throw Error('Canvas returned an unsuccessful response');
+   apply(await response.text());
+  }catch(e){report('Direct refresh did not succeed. Canvas may block cross-site requests. Open your feed in your browser, save the .ics file, then use Import Canvas .ics file. No calendar entries were replaced by a failed request.')}
+  finally{button.disabled=false}
+ };
 }
